@@ -1,16 +1,33 @@
-# React + Vite
+# afaizyr — Personal Portfolio (Portofolio V3)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Website portofolio pribadi untuk **Achmad Faiz Yudha Ramadhan (`afaizyr`)**, dibangun dengan **Next.js App Router**, **TypeScript**, **Tailwind CSS v4**, **shadcn/ui**, dan **Framer Motion**, serta dioptimalkan untuk SEO (Metadata API, Open Graph, `sitemap.xml`, `robots.txt`, dan JSON-LD `Person` schema).
 
-Currently, two official plugins are available:
+## Tech Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **Framework:** Next.js 15 (App Router, SSG)
+- **Language:** TypeScript
+- **Styling & UI:** Tailwind CSS v4, `shadcn/ui` primitives, `lucide-react`
+- **Animation:** `framer-motion` + custom 3D `HoloCard` intro
+- **Architecture:** Frontend-only / statis (seluruh data profil & proyek dikelola di `src/constants/`)
 
-## React Compiler
+## Environment Variables
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Lihat `.env.example`:
 
-## Expanding the ESLint configuration
+- `NEXT_PUBLIC_SITE_URL` — URL produksi untuk `metadataBase`, canonical URL, `sitemap.xml`, dan `robots.txt` (default: `https://afaizyr.vercel.app`).
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Scripts
+
+```bash
+npm install        # Install dependencies
+npm run dev        # Start Next.js development server
+npm run lint       # Run ESLint
+npm run typecheck  # Run TypeScript check (tsc --noEmit)
+npm run build      # Create optimized production build
+npm run start      # Start production server
+```
+
+## Customizing Content
+
+- Edit profil, navigasi, skills, proyek, dan item tech hero di `src/constants/` (`profile.ts`, `navigation.ts`, `skills.ts`, `projects.ts`, `hero-tech.ts`).
+- Foto profil cutout berada di `public/images/hero-profile.png` (dikonfigurasi di `src/constants/profile.ts`).
