@@ -3,7 +3,7 @@ export const SITE_URL =
   "https://afaizyr.vercel.app";
 
 export const SITE_SEO = {
-  title: "A Faiz Yudha R",
+  title: "Afaizyr",
   description:
     "Official portfolio of afaizyr (Achmad Faiz Yudha Ramadhan) — Full-Stack & Frontend Web Developer specializing in Next.js, React, TypeScript, Tailwind CSS, and modern web applications.",
   keywords: [
