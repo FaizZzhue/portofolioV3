@@ -1,9 +1,6 @@
 
 
-const navLeft = ["about", "skills"];
-const navRight = ["projects", "contact"];
-
-const NavLinks = ({links, onClick }) => {
+const NavLinks = ({ links, onClick }) => {
     return (
         <ul className="flex-1 flex justify-center items-center list-none gap-6">
             {links.map((item) => (
@@ -23,4 +20,3 @@ const NavLinks = ({links, onClick }) => {
 };
 
 export default NavLinks;
-export { navLeft, navRight};

@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
-import NavLinks, { navLeft, navRight } from "./NavLinks";
+import NavLinks from "./NavLinks";
+import { navLeft, navRight } from "./navItems";
 import HamburgerButton from "./HamburgerButton";
 import MobileMenu from "./MobileMenu";
 import { images } from "../../../constans/index";

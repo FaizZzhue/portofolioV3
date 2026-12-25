@@ -1,4 +1,4 @@
-import React, { useRef, useEffect, useState, useMemo } from 'react';
+import { useRef, useEffect, useState, useMemo } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText as GSAPSplitText } from 'gsap/SplitText';
@@ -32,7 +32,9 @@ const Shuffle = ({
     triggerOnHover = true
 }) => {
     const ref = useRef(null);
-    const [fontsLoaded, setFontsLoaded] = useState(false);
+    const [fontsLoaded, setFontsLoaded] = useState(
+        () => typeof document === 'undefined' || !('fonts' in document) || document.fonts.status === 'loaded'
+    );
     const [ready, setReady] = useState(false);
 
     const splitRef = useRef(null);
@@ -56,11 +58,15 @@ const Shuffle = ({
     }, [threshold, rootMargin]);
 
     useEffect(() => {
-        if ('fonts' in document) {
-            if (document.fonts.status === 'loaded') setFontsLoaded(true);
-            else document.fonts.ready.then(() => setFontsLoaded(true));
-        } else setFontsLoaded(true);
-    }, []);
+        if (fontsLoaded || !('fonts' in document)) return;
+        let cancelled = false;
+        document.fonts.ready.then(() => {
+            if (!cancelled) setFontsLoaded(true);
+        });
+        return () => {
+            cancelled = true;
+        };
+    }, [fontsLoaded]);
 
     useGSAP(
         () => {
@@ -385,7 +391,11 @@ const Shuffle = ({
     const Tag = tag || 'p';
     const commonStyle = useMemo(() => ({ textAlign, ...style }), [textAlign, style]);
 
-    return React.createElement(Tag, { ref: ref, className: classes, style: commonStyle }, text);
+    return (
+        <Tag ref={ref} className={classes} style={commonStyle}>
+            {text}
+        </Tag>
+    );
 };
 
 export default Shuffle;

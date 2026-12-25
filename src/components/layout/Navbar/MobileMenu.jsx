@@ -1,6 +1,6 @@
 
 
-import { navLeft, navRight } from "./NavLinks";
+import { navLeft, navRight } from "./navItems";
 
 const allItems = [...navLeft, ...navRight];
 
