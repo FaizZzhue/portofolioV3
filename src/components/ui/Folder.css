@@ -1,0 +1,54 @@
+.rb-folder-stage {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  perspective: 1100px;
+}
+
+.rb-folder-body {
+  position: relative;
+  border-radius: 0 14px 14px 14px;
+  cursor: pointer;
+  user-select: none;
+  transform-style: preserve-3d;
+}
+
+.rb-folder-tab {
+  position: absolute;
+  top: -15px;
+  left: 0;
+  width: 74px;
+  height: 16px;
+  border-radius: 10px 10px 0 0;
+}
+
+.rb-folder-flap {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  border-radius: 14px;
+  transform-origin: bottom center;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: 14px 16px;
+  gap: 2px;
+}
+
+.rb-folder-paper {
+  position: absolute;
+  bottom: 11px;
+  left: 50%;
+  width: 136px;
+  height: 104px;
+  margin-left: -68px;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  transform-origin: bottom center;
+}

@@ -1,0 +1,19 @@
+.shuffle-parent {
+  display: inline-block;
+  font-family: var(--font-press-start-2p), "Press Start 2P", sans-serif;
+  line-height: 1.45;
+  text-transform: uppercase;
+  white-space: normal;
+  word-break: keep-all;
+  overflow-wrap: normal;
+  will-change: transform;
+  visibility: hidden;
+}
+
+.shuffle-parent.is-ready {
+  visibility: visible;
+}
+
+.shuffle-word {
+  white-space: nowrap;
+}
