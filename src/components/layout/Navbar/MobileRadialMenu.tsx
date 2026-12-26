@@ -63,22 +63,20 @@ export const MobileRadialMenu = ({ isOpen, onToggle, onClose }: MobileRadialMenu
         aria-controls="mobile-radial-navigation"
         initial={false}
         animate={isOpen ? { opacity: 0, scale: 0.85 } : { opacity: 1, scale: 1 }}
+        whileTap={prefersReducedMotion ? undefined : { scale: 0.94 }}
         transition={{ duration: prefersReducedMotion ? 0.1 : 0.22 }}
         className={cn(
-          "fixed top-4 left-4 z-50 flex h-12 w-12 items-center justify-center rounded-full border backdrop-blur-md transition-shadow md:hidden",
-          safeIsDark
-            ? "border-pink-400/25 bg-[#120810]/80 shadow-[0_8px_22px_rgba(236,72,153,0.22)]"
-            : "border-primary/25 bg-white/85 shadow-[0_8px_22px_rgba(236,72,153,0.16)]",
+          "fixed top-4 left-4 z-50 flex min-h-12 min-w-12 cursor-pointer items-center justify-center border-0 bg-transparent p-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary md:hidden",
           isOpen ? "pointer-events-none" : "pointer-events-auto",
         )}
       >
         <Image
           src={PROFILE.logoPath}
           alt={`${PROFILE.handle} menu`}
-          width={36}
-          height={36}
+          width={56}
+          height={56}
           priority
-          className="h-8 w-8 object-contain"
+          className="h-12 w-auto object-contain drop-shadow-[0_8px_22px_rgba(236,72,153,0.2)] sm:h-14"
         />
       </motion.button>
 
