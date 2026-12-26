@@ -30,7 +30,7 @@ export const IntroOverlay = ({ phase }: IntroOverlayProps) => {
           animate={{ opacity: isTransitioning ? 0 : 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.72, ease: SMOOTH_EASE }}
-          className="fixed inset-0 z-[60] flex items-center justify-center overflow-hidden bg-background"
+          className="fixed inset-0 z-[100] flex items-center justify-center overflow-hidden bg-white dark:bg-[#09090b]"
         >
           <MeteorGlow isMeteor={isMeteor} isIdle={isIdle} isTransitioning={isTransitioning} />
           {!isMeteor && (

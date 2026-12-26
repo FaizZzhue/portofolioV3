@@ -24,7 +24,6 @@ export const MeteorGlow = ({ isMeteor, isIdle, isTransitioning }: MeteorGlowProp
 
   return (
     <>
-      {/* Companion mini-meteors streaking softly across the background */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
         {AMBIENT_METEORS.map((meteor) => (
           <motion.div
@@ -66,7 +65,6 @@ export const MeteorGlow = ({ isMeteor, isIdle, isTransitioning }: MeteorGlowProp
         ))}
       </div>
 
-      {/* Primary meteor streaking to center and settling as a round pink glow */}
       <motion.div
         aria-hidden="true"
         initial={{ x: "52vw", y: "-46vh", scale: 0.45, opacity: 0 }}
