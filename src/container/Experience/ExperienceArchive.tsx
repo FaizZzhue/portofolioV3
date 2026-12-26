@@ -3,24 +3,26 @@
 import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ABOUT_EXPERIENCE_CATEGORIES } from "@/constants/about";
-import { EXPERIENCE_TONE_STYLES } from "@/constants/experience";
+import {
+  EXPERIENCE_TAB_SPRING,
+  EXPERIENCE_TONE_STYLES,
+  PUSRI_EXPERIENCE_ID,
+  PUSRI_UNLOCK_DATE,
+} from "@/constants/experience";
 import { SMOOTH_EASE } from "@/constants/motion";
 import { ExperienceFolderCard } from "@/container/Experience/ExperienceFolderCard";
+import { useHydratedTheme } from "@/hooks/useHydratedTheme";
+import { getExperienceTabClipPath } from "@/lib/experience";
 import { cn } from "@/lib/utils";
 import type { ExperienceCategory } from "@/types/portfolio";
 
-const TAB_SPRING = { type: "spring", stiffness: 360, damping: 26 } as const;
-
-const getTabClipPath = (idx: number, total: number) => {
-  if (idx === 0) return "polygon(0 0, calc(100% - 12px) 0, 100% 100%, 0 100%)";
-  if (idx === total - 1 && total > 1) return "polygon(12px 0, 100% 0, 100% 100%, 0 100%)";
-  return "polygon(10px 0, calc(100% - 10px) 0, 100% 100%, 0 100%)";
-};
-
 export const ExperienceArchive = () => {
   const prefersReducedMotion = useReducedMotion();
+  const { mounted } = useHydratedTheme();
   const [category, setCategory] = useState<ExperienceCategory>("work");
   const [activeIndex, setActiveIndex] = useState<number | null>(0);
+
+  const isPusriUnlocked = mounted && new Date() >= PUSRI_UNLOCK_DATE;
 
   const currentGroup =
     ABOUT_EXPERIENCE_CATEGORIES.find((group) => group.id === category) ?? ABOUT_EXPERIENCE_CATEGORIES[0];
@@ -34,8 +36,14 @@ export const ExperienceArchive = () => {
   };
 
   return (
-    <div className="flex w-full flex-col">
-      <div className="mb-3 inline-flex self-center items-center gap-1 rounded-full border border-border bg-card p-1 shadow-xs lg:hidden">
+    <motion.div
+      initial={prefersReducedMotion ? false : { opacity: 0, y: 28 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.5, ease: SMOOTH_EASE }}
+      className="flex w-full flex-col"
+    >
+      <div className="mb-3 inline-flex items-center gap-1 self-center rounded-full border border-border bg-card p-1 shadow-xs lg:hidden">
         {ABOUT_EXPERIENCE_CATEGORIES.map((group) => {
           const isSelected = group.id === category;
           return (
@@ -67,12 +75,13 @@ export const ExperienceArchive = () => {
         role="tablist"
         aria-label={`${currentGroup.label} tabs`}
         className={cn(
-          "flex w-full items-end gap-1 overflow-x-auto pt-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+          "flex w-full items-end gap-1 overflow-x-auto pt-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
           isMultiTab ? "md:gap-1" : "justify-start",
         )}
       >
         {items.map((experience, idx) => {
           const isActive = activeIndex === idx;
+          const isLockedTab = experience.id === PUSRI_EXPERIENCE_ID && !isPusriUnlocked;
           const tone = EXPERIENCE_TONE_STYLES[experience.tone];
 
           return (
@@ -84,8 +93,8 @@ export const ExperienceArchive = () => {
               onClick={() => setActiveIndex(isActive ? null : idx)}
               animate={prefersReducedMotion ? undefined : { y: isActive ? -4 : 4 }}
               whileHover={prefersReducedMotion ? undefined : { y: isActive ? -4 : -2 }}
-              transition={TAB_SPRING}
-              style={{ clipPath: getTabClipPath(idx, items.length) }}
+              transition={EXPERIENCE_TAB_SPRING}
+              style={{ clipPath: getExperienceTabClipPath(idx, items.length) }}
               className={cn(
                 "relative flex cursor-pointer items-center justify-center pt-2.5 pb-2.5 font-mono text-[10px] font-bold uppercase tracking-[0.1em] transition-opacity focus-visible:outline-none sm:text-[11px]",
                 isMultiTab ? "shrink-0 px-4 md:min-w-0 md:flex-1 md:px-2.5" : "shrink-0 px-6",
@@ -95,14 +104,14 @@ export const ExperienceArchive = () => {
             >
               <span className="inline-flex min-w-0 items-center gap-1.5 whitespace-nowrap">
                 <span className={cn("h-1.5 w-1.5 shrink-0 rounded-[1px]", tone.dot)} aria-hidden="true" />
-                <span>{experience.tabLabel}</span>
+                <span>{isLockedTab ? `${experience.index} · Coming Soon` : experience.tabLabel}</span>
               </span>
             </motion.button>
           );
         })}
       </div>
 
-      <div className="relative w-full min-h-[380px] [perspective:1200px] sm:min-h-[420px]">
+      <div className="relative min-h-[380px] w-full [perspective:1200px] sm:min-h-[420px]">
         <div className="hidden lg:absolute lg:top-0 lg:bottom-0 lg:-left-14 lg:flex lg:w-11 lg:flex-col lg:items-stretch lg:gap-1.5 lg:rounded-2xl lg:border lg:border-border lg:bg-card lg:p-1.5 lg:shadow-xs">
           {ABOUT_EXPERIENCE_CATEGORIES.map((group) => {
             const isSelected = group.id === category;
@@ -123,7 +132,7 @@ export const ExperienceArchive = () => {
                     className="absolute inset-0 rounded-xl bg-primary-dark shadow-xs"
                   />
                 )}
-                <span className="relative z-10 whitespace-nowrap [writing-mode:vertical-rl] rotate-180">
+                <span className="relative z-10 rotate-180 whitespace-nowrap [writing-mode:vertical-rl]">
                   {group.label} ({group.items.length})
                 </span>
               </button>
@@ -138,6 +147,7 @@ export const ExperienceArchive = () => {
               experience={activeExperience}
               isFirstTab={activeIndex === 0}
               isLastTab={isMultiTab && activeIndex === items.length - 1}
+              isLocked={activeExperience.id === PUSRI_EXPERIENCE_ID && !isPusriUnlocked}
             />
           ) : (
             <motion.div
@@ -153,6 +163,6 @@ export const ExperienceArchive = () => {
           )}
         </AnimatePresence>
       </div>
-    </div>
+    </motion.div>
   );
 };

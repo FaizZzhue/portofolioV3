@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useState, type ReactNode } from "react";
 import { motion, useMotionValue, useReducedMotion, useTransform, type PanInfo } from "framer-motion";
+import { useIsTouchOrCompact } from "@/hooks/useIsTouchOrCompact";
 import { cn } from "@/lib/utils";
 
 export interface PaperCrumpleProps {
@@ -43,6 +44,7 @@ export interface PaperCrumpleProps {
 
 export const PaperCrumple = ({ src, alt, fallback, creaseStrength = 0.18, crumpleAmount = 0.85, crumpleDuration = 0.55, disabled = false, dragRotation = 10, draggable = true, imageFit = "contain", lightAngle = -35, paperColor = "#f4f0e8", paperTexture = 0.24, releaseBehavior = "restore", releaseDuration = 0.4, returnToOrigin = true, rotation = -4, shadow = true, shadowOpacity = 0.16, className, onDragMovePoint, onDragReleasePoint }: PaperCrumpleProps) => {
   const prefersReducedMotion = useReducedMotion();
+  const { isCoarsePointer } = useIsTouchOrCompact(768);
   const [isCrumpling, setIsCrumpling] = useState(false);
   const [droppedIntoFolder, setDroppedIntoFolder] = useState(false);
 
@@ -67,7 +69,7 @@ export const PaperCrumple = ({ src, alt, fallback, creaseStrength = 0.18, crumpl
 
   return (
     <motion.div
-      drag={draggable && !disabled && !prefersReducedMotion}
+      drag={draggable && !disabled && !prefersReducedMotion && !isCoarsePointer}
       dragSnapToOrigin={returnToOrigin && releaseBehavior === "restore"}
       dragElastic={0.45}
       style={{ x, y, rotate: prefersReducedMotion ? rotation : dynamicRotate }}

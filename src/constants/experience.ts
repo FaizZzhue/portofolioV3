@@ -1,5 +1,9 @@
 import type { ExperienceCardTone, ExperienceToneStyle } from "@/types/portfolio";
 
+export const PUSRI_EXPERIENCE_ID = "pt-pusri";
+export const PUSRI_UNLOCK_DATE = new Date("2027-01-04T00:00:00+07:00");
+export const EXPERIENCE_TAB_SPRING = { type: "spring", stiffness: 360, damping: 26 } as const;
+
 export const EXPERIENCE_TONE_STYLES: Record<ExperienceCardTone, ExperienceToneStyle> = {
   darkPink: {
     surface: "bg-[#9d174d] text-white",
