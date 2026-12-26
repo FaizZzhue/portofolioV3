@@ -38,31 +38,7 @@ export interface ShuffleProps {
   triggerOnHover?: boolean;
 }
 
-export const Shuffle = ({
-  text,
-  className = "",
-  style = {},
-  shuffleDirection = "right",
-  duration = 0.35,
-  maxDelay = 0,
-  ease = "power3.out",
-  threshold = 0.1,
-  rootMargin = "-100px",
-  tag = "p",
-  textAlign = "center",
-  onShuffleComplete,
-  shuffleTimes = 1,
-  animationMode = "evenodd",
-  loop = false,
-  loopDelay = 0,
-  stagger = 0.03,
-  scrambleCharset = "",
-  colorFrom,
-  colorTo,
-  triggerOnce = true,
-  respectReducedMotion = true,
-  triggerOnHover = true,
-}: ShuffleProps) => {
+export const Shuffle = ({ text, className = "", style = {}, shuffleDirection = "right", duration = 0.35, maxDelay = 0, ease = "power3.out", threshold = 0.1, rootMargin = "-100px", tag = "p", textAlign = "center", onShuffleComplete, shuffleTimes = 1, animationMode = "evenodd", loop = false, loopDelay = 0, stagger = 0.03, scrambleCharset = "", colorFrom, colorTo, triggerOnce = true, respectReducedMotion = true, triggerOnHover = true }: ShuffleProps) => {
   const ref = useRef<HTMLElement>(null);
   const [fontsLoaded, setFontsLoaded] = useState(
     () => typeof document === "undefined" || !("fonts" in document) || document.fonts.status === "loaded",

@@ -30,7 +30,6 @@ export interface FolderProps {
   size?: number;
   color?: string;
   paperColor?: string;
-  theme?: "light" | "dark";
   peek?: boolean;
   intro?: boolean;
   draggable?: boolean;
@@ -53,30 +52,7 @@ const CLOSED_OFFSETS = [
   { x: 4, y: 8, rotate: 3 },
 ] as const;
 
-export const Folder = ({
-  items,
-  label = "Links",
-  width = 175,
-  height = 130,
-  defaultOpen = false,
-  mode = "flap",
-  variant = "solid",
-  frost = 0.25,
-  layout = "spread",
-  openOn = "hover",
-  size = 1,
-  color = "#ec4899",
-  paperColor = "#ffffff",
-  theme = "light",
-  peek = true,
-  intro = true,
-  draggable = true,
-  zoomOnClick = true,
-  dropTargetRef,
-  isDropHover = false,
-  justReceivedDrop = false,
-  className,
-}: FolderProps) => {
+export const Folder = ({ items, label = "Links", width = 175, height = 130, defaultOpen = false, mode = "flap", variant = "solid", frost = 0.25, layout = "spread", openOn = "hover", size = 1, color = "#ec4899", paperColor = "#ffffff", peek = true, intro = true, draggable = true, zoomOnClick = true, dropTargetRef, isDropHover = false, justReceivedDrop = false, className }: FolderProps) => {
   const prefersReducedMotion = useReducedMotion();
   const [isOpen, setIsOpen] = useState(defaultOpen);
   const [isHovered, setIsHovered] = useState(false);
@@ -101,14 +77,8 @@ export const Folder = ({
 
   useEffect(() => () => cancelCloseTimer(), []);
 
-  const isDark = theme === "dark";
-  const backColor = isDark ? "#5b1838" : "#be185d";
-  const flapBg =
-    variant === "glass"
-      ? isDark
-        ? `rgba(131, 24, 67, ${Math.min(0.92, 0.65 + frost)})`
-        : `rgba(236, 72, 153, ${Math.min(0.95, 0.65 + frost)})`
-      : color;
+  const backColor = "var(--folder-bg)";
+  const flapBg = variant === "glass" ? "var(--folder-front-glass)" : color;
 
   const handleToggle = () => {
     cancelCloseTimer();

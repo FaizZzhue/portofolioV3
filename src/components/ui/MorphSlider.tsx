@@ -65,22 +65,18 @@ const FRAGMENT_SHADER = `
     float maskBias = n1 * 0.28;
 
     if (uMode < 0.5) {
-      // melt
       disp = vec2(n1 - 0.5, n2 - 0.5) * peak * 0.24;
     } else if (uMode < 1.5) {
-      // ripple
       vec2 centered = uv - 0.5;
       float dist = length(centered);
       float ring = sin(dist * 24.0 - uProgress * 10.0) * exp(-dist * 2.2);
       disp = normalize(centered + 0.0001) * ring * peak * 0.14;
       maskBias = dist * 0.45;
     } else if (uMode < 2.5) {
-      // shear
       float bands = sin(uv.y * 16.0 + n1 * 3.0);
       disp = vec2(bands * peak * 0.18, (n2 - 0.5) * peak * 0.05);
       maskBias = (uv.x * 0.32 + n1 * 0.16);
     } else {
-      // swirl
       vec2 centered = uv - 0.5;
       float dist = length(centered);
       float angle = peak * 2.2 * exp(-dist * 2.4);
@@ -177,26 +173,7 @@ export interface MorphSliderProps {
   className?: string;
 }
 
-export const MorphSlider = ({
-  palettes,
-  isDark,
-  transition = "melt",
-  intensity = 0.6,
-  aberration = 0.35,
-  drift = 0.4,
-  autoplay = false,
-  overlayColor = "#09090b",
-  duration = 1.1,
-  ease = "power2.inOut",
-  scale = 2.4,
-  autoplayDelay = 4,
-  loop = true,
-  radius = 0,
-  showControls = true,
-  showIndicators = true,
-  onIndexChange,
-  className,
-}: MorphSliderProps) => {
+export const MorphSlider = ({ palettes, isDark, transition = "melt", intensity = 0.6, aberration = 0.35, drift = 0.4, autoplay = false, overlayColor = "#09090b", duration = 1.1, ease = "power2.inOut", scale = 2.4, autoplayDelay = 4, loop = true, radius = 0, showControls = true, showIndicators = true, onIndexChange, className }: MorphSliderProps) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const programRef = useRef<Program | null>(null);
   const texturesRef = useRef<Texture[]>([]);

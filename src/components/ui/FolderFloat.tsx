@@ -38,31 +38,7 @@ interface PillPose {
   angle: number;
 }
 
-export const FolderFloat = ({
-  items,
-  label = "Soft Skills",
-  sublabel,
-  width = 175,
-  height = 130,
-  radius = 14,
-  flapAngle = 34,
-  restAngle = 16,
-  lift = 24,
-  spread = 150,
-  tilt = 8,
-  drift = 0.5,
-  physics = true,
-  defaultOpen = false,
-  trigger = "hover",
-  closeOnSelect = false,
-  folderColor = "#be185d",
-  frontColor = "#ec4899",
-  paperColor = "#fce7f3",
-  itemColor = "#ffffff",
-  itemTextColor = "#831843",
-  labelColor = "#ffffff",
-  className,
-}: FolderFloatProps) => {
+export const FolderFloat = ({ items, label = "Soft Skills", sublabel, width = 175, height = 130, radius = 14, flapAngle = 34, restAngle = 16, lift = 24, spread = 150, tilt = 8, drift = 0.5, physics = true, defaultOpen = false, trigger = "hover", closeOnSelect = false, folderColor = "#be185d", frontColor = "#ec4899", paperColor = "#fce7f3", itemColor = "#ffffff", itemTextColor = "#831843", labelColor = "#ffffff", className }: FolderFloatProps) => {
   const prefersReducedMotion = useReducedMotion();
   const [isOpen, setIsOpen] = useState(defaultOpen);
   const [poses, setPoses] = useState<PillPose[]>(() => items.map(() => ({ x: 0, y: 0, angle: 0 })));

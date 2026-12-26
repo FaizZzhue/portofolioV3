@@ -14,6 +14,12 @@
   --accent-primary-light: #f9a8d4;
   --accent-primary-dark: #be185d;
   --hero-stroke: #be185d;
+  --folder-bg: #be185d;
+  --folder-front: #ec4899;
+  --folder-front-glass: rgba(236, 72, 153, 0.9);
+  --folder-paper: #fce7f3;
+  --folder-pill-bg: #ffffff;
+  --folder-pill-text: #831843;
 }
 
 .dark {
@@ -28,6 +34,12 @@
   --accent-primary-light: #ec4899;
   --accent-primary-dark: #db2777;
   --hero-stroke: #f472b6;
+  --folder-bg: #5b1838;
+  --folder-front: #831843;
+  --folder-front-glass: rgba(131, 24, 67, 0.9);
+  --folder-paper: #f472b6;
+  --folder-pill-bg: #fce7f3;
+  --folder-pill-text: #18181b;
 }
 
 @theme inline {
@@ -56,8 +68,14 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 84px;
+  scroll-padding-top: 16px;
   scroll-snap-type: y proximity;
+}
+
+@media (min-width: 768px) {
+  html {
+    scroll-padding-top: 84px;
+  }
 }
 
 body {

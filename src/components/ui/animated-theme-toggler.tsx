@@ -28,11 +28,7 @@ const buildClipKeyframes = (variant: RevealVariant, x: number, y: number, maxRad
   };
 };
 
-export const AnimatedThemeToggler = ({
-  duration = 450,
-  variant = "circle",
-  className,
-}: AnimatedThemeTogglerProps) => {
+export const AnimatedThemeToggler = ({ duration = 450, variant = "circle", className }: AnimatedThemeTogglerProps) => {
   const buttonRef = useRef<HTMLButtonElement>(null);
   const { resolvedTheme, setTheme } = useTheme();
 

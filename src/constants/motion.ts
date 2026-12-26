@@ -16,6 +16,20 @@ export const HERO_SCROLL_SPRING = {
   mass: 0.35,
 } as const;
 
+export const LOGO_SPRING = {
+  type: "spring",
+  stiffness: 260,
+  damping: 28,
+  mass: 0.9,
+} as const;
+
+export const MAGNET_SPRING = {
+  type: "spring",
+  stiffness: 260,
+  damping: 24,
+  mass: 0.85,
+} as const;
+
 export const INITIAL_CARD_TILT: CardTiltState = {
   rotateX: 6,
   rotateY: -8,

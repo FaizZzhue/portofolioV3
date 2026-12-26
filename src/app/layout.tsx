@@ -88,7 +88,7 @@ const personJsonLd = buildPersonJsonLd();
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
     <html lang="id" suppressHydrationWarning className={`${montserrat.variable} ${pressStart2P.variable}`}>
-      <body className="min-h-screen bg-background text-text antialiased">
+      <body className="min-h-screen overflow-x-clip bg-background text-text antialiased">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}

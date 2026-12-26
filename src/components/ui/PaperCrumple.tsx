@@ -41,30 +41,7 @@ export interface PaperCrumpleProps {
   onDragReleasePoint?: (point: { x: number; y: number }) => boolean;
 }
 
-export const PaperCrumple = ({
-  src,
-  alt,
-  fallback,
-  creaseStrength = 0.18,
-  crumpleAmount = 0.85,
-  crumpleDuration = 0.55,
-  disabled = false,
-  dragRotation = 10,
-  draggable = true,
-  imageFit = "contain",
-  lightAngle = -35,
-  paperColor = "#f4f0e8",
-  paperTexture = 0.24,
-  releaseBehavior = "restore",
-  releaseDuration = 0.4,
-  returnToOrigin = true,
-  rotation = -4,
-  shadow = true,
-  shadowOpacity = 0.16,
-  className,
-  onDragMovePoint,
-  onDragReleasePoint,
-}: PaperCrumpleProps) => {
+export const PaperCrumple = ({ src, alt, fallback, creaseStrength = 0.18, crumpleAmount = 0.85, crumpleDuration = 0.55, disabled = false, dragRotation = 10, draggable = true, imageFit = "contain", lightAngle = -35, paperColor = "#f4f0e8", paperTexture = 0.24, releaseBehavior = "restore", releaseDuration = 0.4, returnToOrigin = true, rotation = -4, shadow = true, shadowOpacity = 0.16, className, onDragMovePoint, onDragReleasePoint }: PaperCrumpleProps) => {
   const prefersReducedMotion = useReducedMotion();
   const [isCrumpling, setIsCrumpling] = useState(false);
   const [droppedIntoFolder, setDroppedIntoFolder] = useState(false);
@@ -135,7 +112,6 @@ export const PaperCrumple = ({
           fallback
         )}
 
-        {/* Paper grain & dynamic directional crease lighting when grabbed/crumpled */}
         <div
           aria-hidden="true"
           style={{
