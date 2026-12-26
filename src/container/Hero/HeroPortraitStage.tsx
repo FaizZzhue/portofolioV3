@@ -3,10 +3,8 @@
 import Image from "next/image";
 import { motion, type MotionStyle } from "framer-motion";
 import { PROFILE } from "@/constants/profile";
+import { HERO_NAME_CLASSES } from "@/constants/ui";
 import { cn } from "@/lib/utils";
-
-const HERO_NAME_CLASSES =
-  "mx-auto max-w-6xl text-center text-[clamp(1.85rem,7.2vw,5.75rem)] font-extrabold uppercase leading-[1.1] tracking-tight sm:leading-[1.03] md:leading-[0.98]";
 
 interface HeroPortraitStageProps {
   visualMotion?: MotionStyle;

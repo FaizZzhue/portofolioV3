@@ -1,4 +1,10 @@
-export type NavSectionId = "about" | "experience" | "projects" | "contact";
+export type NavSectionId =
+  | "about"
+  | "experience"
+  | "activities"
+  | "projects"
+  | "certificates"
+  | "contact";
 
 export type RadialNavId = "hero" | NavSectionId;
 
@@ -43,6 +49,7 @@ export interface ProjectCanvasPosition {
   readonly xPct: number;
   readonly yPct: number;
   readonly rotate: number;
+  readonly scale?: number;
 }
 
 export interface ProjectItem {
@@ -124,6 +131,63 @@ export interface AboutActionLinks {
   readonly cvPath: string;
   readonly githubUrl: string;
   readonly linkedinUrl: string;
+}
+
+export interface CvEntry {
+  readonly role: string;
+  readonly organization: string;
+  readonly period: string;
+  readonly bullets: readonly string[];
+}
+
+export interface CvSkillGroup {
+  readonly category: string;
+  readonly items: readonly string[];
+}
+
+export interface CvDocumentData {
+  readonly fullName: string;
+  readonly location: string;
+  readonly phone: string;
+  readonly email: string;
+  readonly handle: string;
+  readonly summary: string;
+  readonly workAndProjects: readonly CvEntry[];
+  readonly organizations: readonly CvEntry[];
+  readonly skills: readonly CvSkillGroup[];
+  readonly education: {
+    readonly degree: string;
+    readonly institution: string;
+    readonly period: string;
+  };
+  readonly awards: readonly string[];
+}
+
+export interface ActivityItem {
+  readonly id: string;
+  readonly title: string;
+  readonly role: string;
+  readonly organizer: string;
+  readonly year: string;
+  readonly summary: string;
+  readonly height: number;
+  readonly image?: string;
+  readonly gradient: string;
+  readonly accent: string;
+}
+
+export type CertificateCategory = "All" | "Lomba" | "Kegiatan" | "Sertifikasi";
+
+export interface CertificateItem {
+  readonly id: string;
+  readonly title: string;
+  readonly issuer: string;
+  readonly category: Exclude<CertificateCategory, "All">;
+  readonly year: string;
+  readonly description: string;
+  readonly image?: string;
+  readonly credentialUrl?: string;
+  readonly gradient: string;
 }
 
 export interface ProfileData {

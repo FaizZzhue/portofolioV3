@@ -3,8 +3,7 @@
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ExtendedTechIcon } from "@/components/ui/ExtendedTechIcon";
 import { SMOOTH_EASE } from "@/constants/motion";
-
-const FLOAT_OFFSETS = [-5, 5, -4, 7, -5, 4];
+import { ABOUT_SLIDE_FLOAT_OFFSETS } from "@/constants/ui";
 
 interface AboutSlideSkillsProps {
   slideId: string;
@@ -25,7 +24,7 @@ export const AboutSlideSkills = ({ slideId, stack }: AboutSlideSkillsProps) => {
         className="mx-auto grid w-fit grid-cols-3 justify-items-center gap-3.5 sm:grid-cols-4 sm:gap-5 lg:mr-0 lg:ml-auto lg:grid-cols-2 lg:gap-5"
       >
         {stack.map((tech, idx) => {
-          const offsetY = FLOAT_OFFSETS[idx % FLOAT_OFFSETS.length];
+          const offsetY = ABOUT_SLIDE_FLOAT_OFFSETS[idx % ABOUT_SLIDE_FLOAT_OFFSETS.length];
 
           return (
             <motion.div

@@ -2,10 +2,9 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useInView, useReducedMotion } from "framer-motion";
+import { DECRYPT_GLYPHS } from "@/constants/ui";
 import { useHydratedTheme } from "@/hooks/useHydratedTheme";
 import { cn } from "@/lib/utils";
-
-const TECH_GLYPHS = "01/<>_#[]+=*";
 
 interface DecryptedTextProps {
   text: string;
@@ -48,8 +47,8 @@ export const DecryptedText = ({ text, id, as: Tag = "h2", durationMs = 780, repl
         const nextChars = chars.map((ch, idx) => {
           if (ch === " " || idx < locked) return ch;
           if (idx > locked + 4) return ch;
-          const glyphIndex = Math.floor((elapsed * 0.04 + idx * 7.3) % TECH_GLYPHS.length);
-          return TECH_GLYPHS[glyphIndex] ?? ch;
+          const glyphIndex = Math.floor((elapsed * 0.04 + idx * 7.3) % DECRYPT_GLYPHS.length);
+          return DECRYPT_GLYPHS[glyphIndex] ?? ch;
         });
         setRevealedCount(locked);
         setScrambledChars(nextChars);
