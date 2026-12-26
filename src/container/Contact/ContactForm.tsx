@@ -1,60 +1,13 @@
 "use client";
 
-import { useState } from "react";
 import { FoldSend } from "@/components/ui/FoldSend";
-import { PROFILE } from "@/constants/profile";
+import { useContactForm } from "@/hooks/useContactForm";
 import { useHydratedTheme } from "@/hooks/useHydratedTheme";
 import { cn } from "@/lib/utils";
 
-interface FormValues {
-  name: string;
-  email: string;
-  message: string;
-}
-
-const INITIAL_VALUES: FormValues = { name: "", email: "", message: "" };
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
 export const ContactForm = () => {
   const { safeIsDark } = useHydratedTheme();
-  const [values, setValues] = useState<FormValues>(INITIAL_VALUES);
-  const [errorText, setErrorText] = useState<string | null>(null);
-  const [statusNote, setStatusNote] = useState<string | null>(null);
-
-  const handleFieldChange = (field: keyof FormValues, value: string) => {
-    setValues((prev) => ({ ...prev, [field]: value }));
-    if (errorText) setErrorText(null);
-    if (statusNote) setStatusNote(null);
-  };
-
-  const handleSend = async (): Promise<boolean> => {
-    const trimmedName = values.name.trim();
-    const trimmedEmail = values.email.trim();
-    const trimmedMessage = values.message.trim();
-
-    if (!trimmedName || !trimmedEmail || !trimmedMessage) {
-      setErrorText("Please fill in your name, email, and message.");
-      return false;
-    }
-
-    if (!EMAIL_PATTERN.test(trimmedEmail)) {
-      setErrorText("Please enter a valid email address.");
-      return false;
-    }
-
-    setErrorText(null);
-
-    // TODO(BE): Replace mailto fallback with a dedicated POST /api/contact email endpoint.
-    const subject = encodeURIComponent(`Portfolio Inquiry from ${trimmedName}`);
-    const body = encodeURIComponent(
-      `Name: ${trimmedName}\nEmail: ${trimmedEmail}\n\n${trimmedMessage}`,
-    );
-    window.location.href = `mailto:${PROFILE.email}?subject=${subject}&body=${body}`;
-
-    setValues(INITIAL_VALUES);
-    setStatusNote("Mail client opened — looking forward to connecting!");
-    return true;
-  };
+  const { values, errorText, statusNote, handleFieldChange, handleSend } = useContactForm();
 
   const inputClass = cn(
     "w-full rounded-xl border px-4 py-3 text-sm font-medium outline-none transition-colors duration-200 placeholder:text-text-muted/70 focus:border-primary focus:ring-2 focus:ring-primary/20",

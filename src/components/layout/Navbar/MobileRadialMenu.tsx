@@ -1,18 +1,14 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { Briefcase, FolderKanban, Home, Mail, User, X } from "lucide-react";
-import { RADIAL_NAV_ITEMS } from "@/constants/navigation";
+import { Award, Briefcase, Camera, FolderKanban, Home, Mail, User, X } from "lucide-react";
+import { RADIAL_MENU_GEOMETRY, RADIAL_NAV_ITEMS } from "@/constants/navigation";
 import { PROFILE } from "@/constants/profile";
 import { useHydratedTheme } from "@/hooks/useHydratedTheme";
 import { cn } from "@/lib/utils";
 import type { RadialNavId } from "@/types/portfolio";
-
-const STAGE_SIZE = 280;
-const STAGE_CENTER = STAGE_SIZE / 2;
-const ORBIT_RADIUS = 104;
 
 interface MobileRadialMenuProps {
   isOpen: boolean;
@@ -21,36 +17,47 @@ interface MobileRadialMenuProps {
 }
 
 function RadialIcon({ id }: { id: RadialNavId }) {
-  const iconClass = "h-5 w-5";
+  const iconClass = "h-[18px] w-[18px]";
   if (id === "hero") return <Home className={iconClass} aria-hidden="true" />;
   if (id === "about") return <User className={iconClass} aria-hidden="true" />;
   if (id === "experience") return <Briefcase className={iconClass} aria-hidden="true" />;
+  if (id === "activities") return <Camera className={iconClass} aria-hidden="true" />;
   if (id === "projects") return <FolderKanban className={iconClass} aria-hidden="true" />;
+  if (id === "certificates") return <Award className={iconClass} aria-hidden="true" />;
   return <Mail className={iconClass} aria-hidden="true" />;
 }
 
 export const MobileRadialMenu = ({ isOpen, onToggle, onClose }: MobileRadialMenuProps) => {
   const prefersReducedMotion = useReducedMotion();
   const { safeIsDark } = useHydratedTheme();
+  const pendingTargetRef = useRef<RadialNavId | null>(null);
 
   useEffect(() => {
-    if (!isOpen) return;
+    if (!isOpen) {
+      const nextTarget = pendingTargetRef.current;
+      if (!nextTarget) return;
+      pendingTargetRef.current = null;
+      const behavior: ScrollBehavior = prefersReducedMotion ? "auto" : "smooth";
+      const frame = window.requestAnimationFrame(() => {
+        if (nextTarget === "hero") {
+          window.scrollTo({ top: 0, behavior });
+          return;
+        }
+        const target = document.getElementById(nextTarget);
+        if (target) target.scrollIntoView({ behavior, block: "start" });
+      });
+      return () => window.cancelAnimationFrame(frame);
+    }
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") onClose();
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [isOpen, onClose]);
+  }, [isOpen, onClose, prefersReducedMotion]);
 
   const handleNavigate = (id: RadialNavId) => {
+    pendingTargetRef.current = id;
     onClose();
-    const behavior: ScrollBehavior = prefersReducedMotion ? "auto" : "smooth";
-    if (id === "hero") {
-      window.scrollTo({ top: 0, behavior });
-      return;
-    }
-    const target = document.getElementById(id);
-    if (target) target.scrollIntoView({ behavior, block: "start" });
   };
 
   return (
@@ -99,23 +106,23 @@ export const MobileRadialMenu = ({ isOpen, onToggle, onClose }: MobileRadialMenu
           >
             <div
               onClick={(event) => event.stopPropagation()}
-              style={{ width: STAGE_SIZE, height: STAGE_SIZE }}
+              style={{ width: RADIAL_MENU_GEOMETRY.stageSize, height: RADIAL_MENU_GEOMETRY.stageSize }}
               className="relative flex items-center justify-center"
             >
               <svg
-                viewBox={`0 0 ${STAGE_SIZE} ${STAGE_SIZE}`}
+                viewBox={`0 0 ${RADIAL_MENU_GEOMETRY.stageSize} ${RADIAL_MENU_GEOMETRY.stageSize}`}
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 h-full w-full"
               >
                 {RADIAL_NAV_ITEMS.map((item, index) => {
                   const rad = (item.angleDeg * Math.PI) / 180;
-                  const x2 = STAGE_CENTER + Math.cos(rad) * ORBIT_RADIUS;
-                  const y2 = STAGE_CENTER + Math.sin(rad) * ORBIT_RADIUS;
+                  const x2 = RADIAL_MENU_GEOMETRY.stageCenter + Math.cos(rad) * RADIAL_MENU_GEOMETRY.orbitRadius;
+                  const y2 = RADIAL_MENU_GEOMETRY.stageCenter + Math.sin(rad) * RADIAL_MENU_GEOMETRY.orbitRadius;
                   return (
                     <motion.line
                       key={item.id}
-                      x1={STAGE_CENTER}
-                      y1={STAGE_CENTER}
+                      x1={RADIAL_MENU_GEOMETRY.stageCenter}
+                      y1={RADIAL_MENU_GEOMETRY.stageCenter}
                       x2={x2}
                       y2={y2}
                       stroke={safeIsDark ? "rgba(244,114,182,0.45)" : "rgba(255,255,255,0.65)"}
@@ -134,8 +141,8 @@ export const MobileRadialMenu = ({ isOpen, onToggle, onClose }: MobileRadialMenu
 
               {RADIAL_NAV_ITEMS.map((item, index) => {
                 const rad = (item.angleDeg * Math.PI) / 180;
-                const offsetX = Math.cos(rad) * ORBIT_RADIUS;
-                const offsetY = Math.sin(rad) * ORBIT_RADIUS;
+                const offsetX = Math.cos(rad) * RADIAL_MENU_GEOMETRY.orbitRadius;
+                const offsetY = Math.sin(rad) * RADIAL_MENU_GEOMETRY.orbitRadius;
                 return (
                   <motion.button
                     key={item.id}
@@ -155,13 +162,13 @@ export const MobileRadialMenu = ({ isOpen, onToggle, onClose }: MobileRadialMenu
                   >
                     <span
                       className={cn(
-                        "flex h-14 w-14 items-center justify-center rounded-full border shadow-lg transition-transform duration-150 group-hover:scale-105 group-focus-visible:ring-2 group-focus-visible:ring-primary",
+                        "flex h-12 w-12 items-center justify-center rounded-full border shadow-lg transition-transform duration-150 group-hover:scale-105 group-focus-visible:ring-2 group-focus-visible:ring-primary",
                         safeIsDark ? item.darkClass : item.lightClass,
                       )}
                     >
                       <RadialIcon id={item.id} />
                     </span>
-                    <span className="rounded-full bg-zinc-950/75 px-2 py-0.5 text-[10px] font-semibold tracking-wide text-white backdrop-blur-xs">
+                    <span className="rounded-full bg-zinc-950/75 px-1.5 py-0.5 text-[9px] font-semibold tracking-wide text-white backdrop-blur-xs">
                       {item.label}
                     </span>
                   </motion.button>
@@ -182,7 +189,7 @@ export const MobileRadialMenu = ({ isOpen, onToggle, onClose }: MobileRadialMenu
                     : { type: "spring", stiffness: 380, damping: 26 }
                 }
                 className={cn(
-                  "relative z-10 flex h-14 w-14 items-center justify-center rounded-full border shadow-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
+                  "relative z-10 flex h-12 w-12 items-center justify-center rounded-full border shadow-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
                   safeIsDark
                     ? "border-pink-300/30 bg-[#1a0d16] text-pink-100"
                     : "border-white/25 bg-zinc-900 text-white",
