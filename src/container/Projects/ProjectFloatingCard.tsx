@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useRef, useState, type RefObject } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowUpRight, Github, Lock } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { ElectricBorder } from "@/components/ui/ElectricBorder";
 import { ExtendedTechIcon } from "@/components/ui/ExtendedTechIcon";
 import { MAGNET_SPRING, SMOOTH_EASE } from "@/constants/motion";
@@ -36,6 +36,8 @@ export const ProjectFloatingCard = ({ project, index, isActive, hasSelection, is
   const driftDuration = 6.8 + (index % 4) * 1.4;
   const shouldDrift = !prefersReducedMotion && !isActive && !hasSelection && !isDragging && !isHovered;
   const isEnergized = isActive || isHovered || isDragging;
+  const baseScale = project.canvasPos.scale ?? 1;
+  const computedZ = isActive || isDragging ? Math.max(zIndex, 42) : isHovered ? Math.max(zIndex, 36) : zIndex;
   const borderColor = isDark ? (isEnergized ? "#fb7185" : "#f472b6") : isEnergized ? "#db2777" : "#ec4899";
 
   return (
@@ -63,24 +65,24 @@ export const ProjectFloatingCard = ({ project, index, isActive, hasSelection, is
         onBringToFront(`card-${project.id}`);
         onSelect(project.id);
       }}
-      style={{ left: `${project.canvasPos.xPct}%`, top: `${project.canvasPos.yPct}%`, zIndex: isActive ? Math.max(zIndex, 40) : zIndex }}
-      className="pointer-events-auto absolute w-[252px] cursor-grab select-none active:cursor-grabbing xl:w-[276px]"
+      style={{ left: `${project.canvasPos.xPct}%`, top: `${project.canvasPos.yPct}%`, zIndex: computedZ }}
+      className="pointer-events-auto absolute w-[248px] cursor-grab select-none active:cursor-grabbing xl:w-[270px]"
     >
       <motion.div
         animate={
           isActive
             ? { opacity: 1, scale: 1.04, x: 0, y: 0, rotate: 0 }
             : hasSelection
-              ? { opacity: 0.35, scale: 0.94, x: 0, y: 0, rotate: project.canvasPos.rotate }
+              ? { opacity: 0.35, scale: baseScale * 0.94, x: 0, y: 0, rotate: project.canvasPos.rotate }
               : shouldDrift
                 ? {
                     opacity: 1,
-                    scale: 1,
+                    scale: baseScale,
                     x: [0, dx, -dx / 2, 0],
                     y: [0, -dy, dy, 0],
                     rotate: [project.canvasPos.rotate - rotRange, project.canvasPos.rotate + rotRange, project.canvasPos.rotate - rotRange],
                   }
-                : { opacity: 1, scale: isDragging ? 1.05 : isHovered ? 1.03 : 1, x: 0, y: 0, rotate: project.canvasPos.rotate }
+                : { opacity: 1, scale: isDragging ? 1.05 : isHovered ? baseScale * 1.03 : baseScale, x: 0, y: 0, rotate: project.canvasPos.rotate }
         }
         transition={
           shouldDrift
@@ -154,39 +156,18 @@ export const ProjectFloatingCard = ({ project, index, isActive, hasSelection, is
                     ))}
                   </div>
 
-                  <div className="grid grid-cols-2 gap-2">
-                    {project.repoUrl ? (
-                      <a
-                        href={project.repoUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onPointerDown={(event) => event.stopPropagation()}
-                        onClick={(event) => event.stopPropagation()}
-                        className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-full border border-pink-300/45 bg-black/45 px-3 py-2 text-[11px] font-bold tracking-wide text-white backdrop-blur-md transition-colors hover:border-pink-300 hover:bg-black/70"
-                      >
-                        <Github className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                        <span>View GitHub</span>
-                      </a>
-                    ) : (
-                      <span className="inline-flex items-center justify-center gap-1.5 rounded-full border border-white/20 bg-black/35 px-3 py-2 text-[11px] font-semibold text-white/70 backdrop-blur-md">
-                        <Lock className="h-3 w-3 shrink-0" aria-hidden="true" />
-                        <span>Private</span>
-                      </span>
-                    )}
-
-                    <button
-                      type="button"
-                      onPointerDown={(event) => event.stopPropagation()}
-                      onClick={(event) => {
-                        event.stopPropagation();
-                        onOpenDetail(project);
-                      }}
-                      className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-full bg-primary px-3 py-2 text-[11px] font-bold tracking-wide text-white shadow-sm transition-colors hover:bg-primary-dark"
-                    >
-                      <span>View Detail</span>
-                      <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                    </button>
-                  </div>
+                  <button
+                    type="button"
+                    onPointerDown={(event) => event.stopPropagation()}
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      onOpenDetail(project);
+                    }}
+                    className="inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-full bg-primary px-4 py-2 text-[11px] font-bold tracking-wide text-white shadow-sm transition-colors hover:bg-primary-dark"
+                  >
+                    <span>View Detail</span>
+                    <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  </button>
                 </div>
               )}
             </div>

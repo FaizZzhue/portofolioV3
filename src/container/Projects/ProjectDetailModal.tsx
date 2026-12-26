@@ -5,19 +5,13 @@ import { createPortal } from "react-dom";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { X } from "lucide-react";
 import { SMOOTH_EASE } from "@/constants/motion";
+import { PROJECT_DETAIL_SLIDE_ANCHORS } from "@/constants/projects";
 import { ProjectDetailFloatingTechs } from "@/container/Projects/ProjectDetailFloatingTechs";
 import { ProjectLaptopMockup } from "@/container/Projects/ProjectLaptopMockup";
 import { ProjectPhoneMockup } from "@/container/Projects/ProjectPhoneMockup";
 import { useHydratedTheme } from "@/hooks/useHydratedTheme";
 import { cn } from "@/lib/utils";
 import type { ProjectItem } from "@/types/portfolio";
-
-const FLOATING_SLIDE_ANCHORS = [
-  { position: "top-2 left-0 text-left", dx: 6, dy: 9 },
-  { position: "top-2 right-0 text-right", dx: -6, dy: 8 },
-  { position: "bottom-2 left-0 text-left", dx: 5, dy: -9 },
-  { position: "bottom-2 right-0 text-right", dx: -5, dy: -8 },
-] as const;
 
 interface ProjectDetailModalProps {
   project: ProjectItem | null;
@@ -87,7 +81,7 @@ export const ProjectDetailModal = ({ project, onClose }: ProjectDetailModalProps
               </div>
 
               {project.slides.slice(0, 4).map((slide, idx) => {
-                const anchor = FLOATING_SLIDE_ANCHORS[idx] ?? FLOATING_SLIDE_ANCHORS[0];
+                const anchor = PROJECT_DETAIL_SLIDE_ANCHORS[idx] ?? PROJECT_DETAIL_SLIDE_ANCHORS[0];
                 return (
                   <motion.div
                     key={slide.title}

@@ -3,25 +3,11 @@
 import { useMemo, useRef, useState } from "react";
 import { motion, useInView, useReducedMotion } from "framer-motion";
 import { SMOOTH_EASE } from "@/constants/motion";
+import { TECH_TEXT_SPECK_OFFSETS } from "@/constants/ui";
 import { useHydratedTheme } from "@/hooks/useHydratedTheme";
+import { useIsTouchOrCompact } from "@/hooks/useIsTouchOrCompact";
+import { buildWordEntries } from "@/lib/text";
 import { cn } from "@/lib/utils";
-
-const SPECK_OFFSETS = [
-  "-top-2 -left-1.5",
-  "-top-2.5 right-0",
-  "bottom-0 -left-2",
-  "-bottom-2 -right-1",
-] as const;
-
-const buildWordEntries = (input: string) => {
-  const words = input.split(" ");
-  return words.reduce<Array<{ word: string; start: number }>>((acc, word) => {
-    const prev = acc[acc.length - 1];
-    const start = prev ? prev.start + prev.word.length + 1 : 0;
-    acc.push({ word, start });
-    return acc;
-  }, []);
-};
 
 export interface TechTextProps {
   text: string;
@@ -41,6 +27,7 @@ export const TechText = ({ text, id, as: Tag = "h2", color, accentColor, outline
   const rootRef = useRef<HTMLDivElement>(null);
   const prefersReducedMotion = useReducedMotion();
   const { mounted, safeIsDark } = useHydratedTheme();
+  const { isCoarsePointer } = useIsTouchOrCompact(768);
   const isInView = useInView(rootRef, { once: true, amount: 0.4 });
 
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
@@ -87,7 +74,7 @@ export const TechText = ({ text, id, as: Tag = "h2", color, accentColor, outline
                 return (
                   <motion.span
                     key={`${char}-${charIdx}`}
-                    drag={draggable}
+                    drag={draggable && !isCoarsePointer}
                     dragSnapToOrigin
                     dragElastic={0.25}
                     onMouseEnter={() => setHoveredIdx(charIdx)}
@@ -142,7 +129,7 @@ export const TechText = ({ text, id, as: Tag = "h2", color, accentColor, outline
                           {`0${charIdx + 1}`.slice(-2)}:{char.charCodeAt(0)}
                         </span>
 
-                        {SPECK_OFFSETS.map((posClass) => (
+                        {TECH_TEXT_SPECK_OFFSETS.map((posClass) => (
                           <span
                             key={posClass}
                             aria-hidden="true"

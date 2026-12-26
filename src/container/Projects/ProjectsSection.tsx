@@ -65,7 +65,7 @@ export function ProjectsSection() {
       aria-labelledby="projects-heading"
       onClick={() => setSelectedId(null)}
       className={cn(
-        "relative flex min-h-screen w-full flex-col justify-between overflow-hidden border-t border-border pt-20 pb-28 transition-colors sm:pb-28 lg:pt-20 lg:pb-12",
+        "relative flex min-h-screen min-h-[100dvh] w-full flex-col justify-center overflow-hidden border-t border-border pt-24 pb-28 transition-colors sm:pb-28 lg:justify-between lg:pt-20 lg:pb-12",
         safeIsDark
           ? "bg-[radial-gradient(circle_at_25%_20%,rgba(131,24,67,0.28),transparent_48%),radial-gradient(circle_at_80%_75%,rgba(190,24,93,0.22),transparent_45%)]"
           : "bg-[radial-gradient(circle_at_22%_18%,rgba(244,114,182,0.16),transparent_45%),radial-gradient(circle_at_82%_78%,rgba(251,207,232,0.34),transparent_48%)]",
@@ -120,12 +120,13 @@ export function ProjectsSection() {
         </div>
       </LayoutGroup>
 
-      <div onClick={(event) => event.stopPropagation()} className="relative z-20 mt-8 w-full lg:hidden">
-        <div className="flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-4">
-          {PROJECTS.map((project) => (
+      <div onClick={(event) => event.stopPropagation()} className="relative z-20 mt-8 w-full px-5 lg:hidden">
+        <div className="mx-auto flex max-w-md flex-col items-center gap-5 pb-4">
+          {PROJECTS.map((project, idx) => (
             <ProjectMobileCard
               key={project.id}
               project={project}
+              index={idx}
               isDark={safeIsDark}
               onOpenDetail={triggerOpenDetail}
             />

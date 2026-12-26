@@ -18,7 +18,7 @@ export const PROJECTS: readonly ProjectItem[] = [
     fallbackGradient: "linear-gradient(135deg, #2d0b22 0%, #831843 52%, #18101c 100%)",
     repoUrl: "https://github.com/FaizZzhue/kode-laci",
     liveUrl: "https://kode-laci.vercel.app",
-    canvasPos: { xPct: 5, yPct: 6, rotate: -2.0 },
+    canvasPos: { xPct: 4, yPct: 7, rotate: -6.5, scale: 1.02 },
     slides: [
       { title: "01 · KodeLaci Overview", subtitle: "Full-Stack Developer Code Snippet Vault", background: "#140812", color: "#fdf2f8", accent: "#ec4899" },
       { title: "02 · Architecture & Stack", subtitle: "Next.js App Router · TypeScript · Supabase PostgreSQL", background: "#2a0a1b", color: "#ffffff", accent: "#f472b6" },
@@ -42,7 +42,7 @@ export const PROJECTS: readonly ProjectItem[] = [
     thumbnail: "/projects/agroplan.png",
     fallbackGradient: "linear-gradient(135deg, #1f0a19 0%, #9d174d 48%, #141019 100%)",
     repoUrl: "https://github.com/FaizZzhue/agro-plan",
-    canvasPos: { xPct: 29, yPct: 4, rotate: 1.6 },
+    canvasPos: { xPct: 33, yPct: 3, rotate: 4.8, scale: 0.97 },
     slides: [
       { title: "01 · AgroPlan Overview", subtitle: "Agricultural Production Forecasting & Anomaly Detection", background: "#120810", color: "#fdf2f8", accent: "#db2777" },
       { title: "02 · Architecture & Stack", subtitle: "Next.js · FastAPI Engine · Prisma ORM · PostgreSQL", background: "#260b1d", color: "#ffffff", accent: "#f472b6" },
@@ -64,7 +64,7 @@ export const PROJECTS: readonly ProjectItem[] = [
     ],
     stack: ["React", "Vite", "TypeScript", "Tailwind CSS", "Node.js", "Express.js", "PostgreSQL", "Prisma ORM"],
     fallbackGradient: "linear-gradient(135deg, #260d1f 0%, #be185d 50%, #150c14 100%)",
-    canvasPos: { xPct: 53, yPct: 7, rotate: -1.5 },
+    canvasPos: { xPct: 59, yPct: 11, rotate: -5.2, scale: 1.0 },
     slides: [
       { title: "01 · Optik Raihan POS", subtitle: "End-to-End Sales & Optical Inventory Management", background: "#1a0a16", color: "#ffffff", accent: "#ec4899" },
       { title: "02 · Decoupled Stack", subtitle: "React + Vite + TypeScript ↔ Express.js + Prisma + PostgreSQL", background: "#2c0d20", color: "#fdf2f8", accent: "#f472b6" },
@@ -89,7 +89,7 @@ export const PROJECTS: readonly ProjectItem[] = [
     fallbackGradient: "linear-gradient(135deg, #270b1e 0%, #db2777 50%, #140b15 100%)",
     repoUrl: "https://github.com/FaizZzhue/lapor-kito",
     liveUrl: "https://lapor-kito.vercel.app",
-    canvasPos: { xPct: 76, yPct: 5, rotate: 1.8 },
+    canvasPos: { xPct: 77, yPct: 4, rotate: 6.4, scale: 0.95 },
     slides: [
       { title: "01 · Lapor Kito Overview", subtitle: "Community Civic Issue & Complaint Reporting Platform", background: "#170914", color: "#ffffff", accent: "#ec4899" },
       { title: "02 · Full-Stack Architecture", subtitle: "Next.js · TypeScript · Tailwind CSS · Supabase PostgreSQL", background: "#2a0c20", color: "#fdf2f8", accent: "#f472b6" },
@@ -114,7 +114,7 @@ export const PROJECTS: readonly ProjectItem[] = [
     fallbackGradient: "linear-gradient(135deg, #320e26 0%, #db2777 50%, #170d16 100%)",
     repoUrl: "https://github.com/FaizZzhue/HIMSIUMDP",
     liveUrl: "https://himsiumdp.vercel.app",
-    canvasPos: { xPct: 7, yPct: 37, rotate: 1.7 },
+    canvasPos: { xPct: 15, yPct: 31, rotate: 5.5, scale: 0.98 },
     slides: [
       { title: "01 · HIMSI UMDP Portal", subtitle: "Official Information Systems Student Association Website", background: "#190915", color: "#ffffff", accent: "#f472b6" },
       { title: "02 · Architecture & Stack", subtitle: "Next.js · React · TypeScript · Tailwind CSS", background: "#2f0e23", color: "#fdf2f8", accent: "#ec4899" },
@@ -139,7 +139,7 @@ export const PROJECTS: readonly ProjectItem[] = [
     fallbackGradient: "linear-gradient(135deg, #2b0c21 0%, #ec4899 48%, #150b14 100%)",
     repoUrl: "https://github.com/FaizZzhue/oprec-himsi",
     liveUrl: "https://oprechimsiumdp.vercel.app",
-    canvasPos: { xPct: 31, yPct: 35, rotate: -1.6 },
+    canvasPos: { xPct: 43, yPct: 26, rotate: -7.0, scale: 1.01 },
     slides: [
       { title: "01 · Oprec HIMSI Overview", subtitle: "Open Recruitment Registration Portal for HIMSI UMDP", background: "#180915", color: "#ffffff", accent: "#ec4899" },
       { title: "02 · Frontend Stack", subtitle: "Next.js · React · TypeScript · Tailwind CSS", background: "#2d0d22", color: "#fdf2f8", accent: "#f472b6" },
@@ -164,7 +164,7 @@ export const PROJECTS: readonly ProjectItem[] = [
     fallbackGradient: "linear-gradient(135deg, #1b0a17 0%, #831843 52%, #120c14 100%)",
     repoUrl: "https://github.com/FaizZzhue/teamup-backend",
     liveUrl: "https://teamup-frontend-one.vercel.app",
-    canvasPos: { xPct: 55, yPct: 38, rotate: 1.5 },
+    canvasPos: { xPct: 71, yPct: 35, rotate: 4.2, scale: 0.96 },
     slides: [
       { title: "01 · TEAMUP Overview", subtitle: "Collaborative Team Workspace RESTful API & Client", background: "#120710", color: "#fdf2f8", accent: "#db2777" },
       { title: "02 · Backend Architecture", subtitle: "Node.js · Express.js · MongoDB · Stateless JWT Auth", background: "#280b1e", color: "#ffffff", accent: "#ec4899" },
@@ -189,7 +189,7 @@ export const PROJECTS: readonly ProjectItem[] = [
     fallbackGradient: "linear-gradient(135deg, #2a0c21 0%, #ec4899 48%, #160a14 100%)",
     repoUrl: "https://github.com/FaizZzhue/aura",
     liveUrl: "https://aura-iota-ashy.vercel.app",
-    canvasPos: { xPct: 77, yPct: 36, rotate: -1.7 },
+    canvasPos: { xPct: 3, yPct: 56, rotate: -4.8, scale: 1.0 },
     slides: [
       { title: "01 · Aura Overview", subtitle: "Mood-Based Music Discovery — Best Midterm Project", background: "#1d0917", color: "#ffffff", accent: "#f472b6" },
       { title: "02 · Frontend Stack", subtitle: "React · TypeScript · Tailwind CSS · Framer Motion", background: "#310d24", color: "#fdf2f8", accent: "#ec4899" },
@@ -214,7 +214,7 @@ export const PROJECTS: readonly ProjectItem[] = [
     fallbackGradient: "linear-gradient(135deg, #240c1d 0%, #be185d 52%, #130b14 100%)",
     repoUrl: "https://github.com/FaizZzhue/lancarbaca",
     liveUrl: "https://lancarbaca.vercel.app",
-    canvasPos: { xPct: 6, yPct: 68, rotate: -1.4 },
+    canvasPos: { xPct: 26, yPct: 62, rotate: 6.8, scale: 0.97 },
     slides: [
       { title: "01 · LancarBaca Overview", subtitle: "Interactive Literacy & Reading Fluency Web App", background: "#160813", color: "#ffffff", accent: "#ec4899" },
       { title: "02 · Modern Web Stack", subtitle: "Next.js · TypeScript · Tailwind CSS · Supabase", background: "#2b0c20", color: "#fdf2f8", accent: "#f472b6" },
@@ -236,7 +236,7 @@ export const PROJECTS: readonly ProjectItem[] = [
     ],
     stack: ["React", "TypeScript", "Tailwind CSS", "Next.js"],
     fallbackGradient: "linear-gradient(135deg, #2e0d22 0%, #be185d 48%, #160c14 100%)",
-    canvasPos: { xPct: 30, yPct: 67, rotate: 1.5 },
+    canvasPos: { xPct: 51, yPct: 54, rotate: -6.2, scale: 1.02 },
     slides: [
       { title: "01 · Kulina Overview", subtitle: "Culinary Discovery & Food Ordering Application", background: "#180914", color: "#ffffff", accent: "#f472b6" },
       { title: "02 · Web Architecture", subtitle: "Next.js · React · TypeScript · Tailwind CSS", background: "#2c0d20", color: "#fdf2f8", accent: "#ec4899" },
@@ -260,7 +260,7 @@ export const PROJECTS: readonly ProjectItem[] = [
     thumbnail: "/projects/toko-thrifting.png",
     fallbackGradient: "linear-gradient(135deg, #210a1a 0%, #9d174d 50%, #140c14 100%)",
     repoUrl: "https://github.com/FaizZzhue/Toko-Thrifting",
-    canvasPos: { xPct: 54, yPct: 69, rotate: -1.8 },
+    canvasPos: { xPct: 74, yPct: 63, rotate: 5.4, scale: 0.96 },
     slides: [
       { title: "01 · Toko Thrifting", subtitle: "Curated Secondhand Fashion Catalog & Storefront", background: "#150812", color: "#ffffff", accent: "#ec4899" },
       { title: "02 · Frontend Craft", subtitle: "JavaScript · Responsive Catalog & Clean Layout", background: "#290c1e", color: "#fdf2f8", accent: "#f472b6" },
@@ -284,7 +284,7 @@ export const PROJECTS: readonly ProjectItem[] = [
     thumbnail: "/projects/roadmap-mahasiswa.png",
     fallbackGradient: "linear-gradient(135deg, #260b1d 0%, #831843 52%, #130b15 100%)",
     repoUrl: "https://github.com/FaizZzhue/cukup-satu-malam",
-    canvasPos: { xPct: 76, yPct: 67, rotate: 1.4 },
+    canvasPos: { xPct: 37, yPct: 72, rotate: -3.8, scale: 0.98 },
     slides: [
       { title: "01 · Road Map Mahasiswa", subtitle: "Guided University Learning & Career Milestone Platform", background: "#160813", color: "#ffffff", accent: "#f472b6" },
       { title: "02 · Stack & Container", subtitle: "Next.js · TypeScript · Tailwind CSS · Docker", background: "#2a0c20", color: "#fdf2f8", accent: "#ec4899" },
@@ -295,29 +295,45 @@ export const PROJECTS: readonly ProjectItem[] = [
 ];
 
 export const PROJECT_CANVAS_TECHS: readonly ProjectFloatingTech[] = [
-  { name: "React", xPct: 1, yPct: 14, floatDelay: 0 },
-  { name: "Next.js", xPct: 24, yPct: 2, floatDelay: 0.4 },
-  { name: "TypeScript", xPct: 48, yPct: 2, floatDelay: 0.8 },
-  { name: "Tailwind CSS", xPct: 94, yPct: 12, floatDelay: 1.2 },
-  { name: "Node.js", xPct: 94, yPct: 35, floatDelay: 0.3 },
-  { name: "Express.js", xPct: 94, yPct: 60, floatDelay: 0.9 },
-  { name: "FastAPI", xPct: 93, yPct: 86, floatDelay: 1.4 },
-  { name: "PostgreSQL", xPct: 69, yPct: 91, floatDelay: 0.6 },
-  { name: "Supabase", xPct: 45, yPct: 92, floatDelay: 1.1 },
-  { name: "Prisma ORM", xPct: 22, yPct: 91, floatDelay: 0.2 },
-  { name: "MongoDB", xPct: 1, yPct: 76, floatDelay: 0.7 },
-  { name: "Three.js", xPct: 1, yPct: 45, floatDelay: 1.5 },
-  { name: "Framer Motion", xPct: 25, yPct: 31, floatDelay: 0.5 },
-  { name: "Vite", xPct: 72, yPct: 31, floatDelay: 1.0 },
-  { name: "Docker", xPct: 49, yPct: 63, floatDelay: 0.9 },
-  { name: "JavaScript", xPct: 72, yPct: 62, floatDelay: 1.3 },
-  { name: "Sass", xPct: 12, yPct: 2, floatDelay: 0.6 },
-  { name: "HTML", xPct: 73, yPct: 2, floatDelay: 1.1 },
-  { name: "CSS", xPct: 85, yPct: 2, floatDelay: 0.2 },
-  { name: "Figma", xPct: 49, yPct: 31, floatDelay: 0.8 },
-  { name: "Java", xPct: 24, yPct: 62, floatDelay: 1.4 },
-  { name: "Python", xPct: 94, yPct: 48, floatDelay: 0.5 },
-  { name: "Dart", xPct: 1, yPct: 29, floatDelay: 1.0 },
-  { name: "Flutter", xPct: 1, yPct: 61, floatDelay: 0.3 },
-  { name: "Kotlin", xPct: 81, yPct: 91, floatDelay: 1.2 },
+  { name: "React", xPct: 2, yPct: 26, floatDelay: 0 },
+  { name: "Next.js", xPct: 25, yPct: 16, floatDelay: 0.4 },
+  { name: "TypeScript", xPct: 52, yPct: 5, floatDelay: 0.8 },
+  { name: "Tailwind CSS", xPct: 94, yPct: 19, floatDelay: 1.2 },
+  { name: "Node.js", xPct: 65, yPct: 28, floatDelay: 0.3 },
+  { name: "Express.js", xPct: 93, yPct: 48, floatDelay: 0.9 },
+  { name: "FastAPI", xPct: 91, yPct: 78, floatDelay: 1.4 },
+  { name: "PostgreSQL", xPct: 66, yPct: 81, floatDelay: 0.6 },
+  { name: "Supabase", xPct: 47, yPct: 87, floatDelay: 1.1 },
+  { name: "Prisma ORM", xPct: 21, yPct: 83, floatDelay: 0.2 },
+  { name: "MongoDB", xPct: 3, yPct: 78, floatDelay: 0.7 },
+  { name: "Three.js", xPct: 8, yPct: 44, floatDelay: 1.5 },
+  { name: "Framer Motion", xPct: 34, yPct: 46, floatDelay: 0.5 },
+  { name: "Vite", xPct: 63, yPct: 45, floatDelay: 1.0 },
+  { name: "Docker", xPct: 42, yPct: 62, floatDelay: 0.9 },
+  { name: "JavaScript", xPct: 69, yPct: 56, floatDelay: 1.3 },
+  { name: "Sass", xPct: 19, yPct: 4, floatDelay: 0.6 },
+  { name: "HTML", xPct: 68, yPct: 4, floatDelay: 1.1 },
+  { name: "CSS", xPct: 89, yPct: 3, floatDelay: 0.2 },
+  { name: "Figma", xPct: 39, yPct: 18, floatDelay: 0.8 },
+  { name: "Java", xPct: 22, yPct: 53, floatDelay: 1.4 },
+  { name: "Python", xPct: 94, yPct: 33, floatDelay: 0.5 },
+  { name: "Dart", xPct: 2, yPct: 39, floatDelay: 1.0 },
+  { name: "Flutter", xPct: 14, yPct: 72, floatDelay: 0.3 },
+  { name: "Kotlin", xPct: 82, yPct: 84, floatDelay: 1.2 },
 ];
+
+export const PROJECT_DETAIL_SLIDE_ANCHORS = [
+  { position: "top-2 left-0 text-left", dx: 6, dy: 9 },
+  { position: "top-2 right-0 text-right", dx: -6, dy: 8 },
+  { position: "bottom-2 left-0 text-left", dx: 5, dy: -9 },
+  { position: "bottom-2 right-0 text-right", dx: -5, dy: -8 },
+] as const;
+
+export const PROJECT_MOBILE_SCATTER_PRESETS = [
+  { rotate: -2.2, shiftX: -8 },
+  { rotate: 2.0, shiftX: 9 },
+  { rotate: -1.6, shiftX: -6 },
+  { rotate: 2.4, shiftX: 7 },
+  { rotate: -2.0, shiftX: 6 },
+  { rotate: 1.5, shiftX: -9 },
+] as const;

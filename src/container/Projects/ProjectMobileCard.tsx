@@ -5,19 +5,25 @@ import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { ElectricBorder } from "@/components/ui/ElectricBorder";
 import { ExtendedTechIcon } from "@/components/ui/ExtendedTechIcon";
+import { PROJECT_MOBILE_SCATTER_PRESETS } from "@/constants/projects";
 import type { ProjectItem } from "@/types/portfolio";
 
 interface ProjectMobileCardProps {
   project: ProjectItem;
+  index: number;
   isDark: boolean;
   onOpenDetail: (project: ProjectItem) => void;
 }
 
-export const ProjectMobileCard = ({ project, isDark, onOpenDetail }: ProjectMobileCardProps) => {
+export const ProjectMobileCard = ({ project, index, isDark, onOpenDetail }: ProjectMobileCardProps) => {
   const [imgFailed, setImgFailed] = useState(false);
+  const scatter = PROJECT_MOBILE_SCATTER_PRESETS[index % PROJECT_MOBILE_SCATTER_PRESETS.length];
 
   return (
-    <div className="w-[82vw] max-w-[332px] shrink-0 snap-center py-2">
+    <div
+      style={{ transform: `translateX(${scatter.shiftX}px) rotate(${scatter.rotate}deg)` }}
+      className="w-[88%] max-w-[324px] py-1 transition-transform duration-200 hover:rotate-0"
+    >
       <ElectricBorder
         color={isDark ? "#f472b6" : "#ec4899"}
         speed={0.9}
