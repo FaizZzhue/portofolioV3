@@ -25,18 +25,14 @@ export function useHeroScrollMotion(heroRef: RefObject<HTMLElement | null>) {
 
   const smoothScroll = useSpring(scrollYProgress, HERO_SCROLL_SPRING);
 
-  // Portrait & tech logos stay inside Hero and fade completely before About enters
   const visualOpacity = useTransform(smoothScroll, [0.08, 0.58], [1, 0]);
   const visualY = useTransform(smoothScroll, [0, 0.65], [0, -48]);
 
-  // Desktop (>= lg): display name travels smoothly past Navbar and lands above About's <Shuffle />
   const desktopNameY = useTransform(smoothScroll, [0, 1], ["0svh", "48svh"]);
   const desktopNameScale = useTransform(smoothScroll, [0, 1], [1, 0.62]);
 
-  // Mobile (< lg): glide gently up & fade inside Hero so it never overlaps About's <Shuffle />
-  const mobileNameY = useTransform(smoothScroll, [0, 1], ["0svh", "-12svh"]);
-  const mobileNameScale = useTransform(smoothScroll, [0, 1], [1, 0.94]);
-  const mobileNameOpacity = useTransform(smoothScroll, [0.1, 0.55], [1, 0]);
+  const mobileNameY = useTransform(smoothScroll, [0, 1], ["0svh", "28svh"]);
+  const mobileNameScale = useTransform(smoothScroll, [0, 1], [1, 0.88]);
 
   const strokeOpacity = useTransform(smoothScroll, [0.15, 0.5], [1, 0]);
 
@@ -44,7 +40,7 @@ export function useHeroScrollMotion(heroRef: RefObject<HTMLElement | null>) {
     ? undefined
     : isDesktop
       ? { y: desktopNameY, scale: desktopNameScale }
-      : { y: mobileNameY, scale: mobileNameScale, opacity: mobileNameOpacity };
+      : { y: mobileNameY, scale: mobileNameScale };
 
   const strokeMotion = reducedMotion
     ? undefined

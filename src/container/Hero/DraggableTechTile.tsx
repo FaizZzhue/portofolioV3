@@ -45,7 +45,6 @@ export const DraggableTechTile = ({ tech, tileIndex, revealed, constraintsRef, v
 
   return (
     <>
-      {/* Back solid layer (z-10): naturally occluded wherever the z-20 portrait cutout overlaps */}
       <motion.div
         aria-hidden="true"
         style={{ ...visualMotion, x: dragX, y: dragY }}
@@ -73,7 +72,6 @@ export const DraggableTechTile = ({ tech, tileIndex, revealed, constraintsRef, v
         </motion.div>
       </motion.div>
 
-      {/* Front transparent outline layer (z-30): owns drag and reveals stroke-only contour over portrait */}
       <motion.div
         drag
         dragConstraints={constraintsRef}

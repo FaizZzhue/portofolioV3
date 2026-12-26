@@ -1,8 +1,22 @@
+import type { MorphTransition } from "@/components/ui/MorphSlider";
+import type { ShuffleDirection } from "@/components/ui/Shuffle";
 import type { DriftTopicCard } from "@/types/about-bento";
+
+export const ABOUT_SHUFFLE_DIRECTIONS: readonly ShuffleDirection[] = ["up", "right", "down", "left"];
+
+export const ABOUT_SLIDE_TRANSITIONS: readonly MorphTransition[] = [
+  "melt",
+  "ripple",
+  "shear",
+  "swirl",
+  "melt",
+  "ripple",
+  "swirl",
+];
 
 export const ABOUT_SOFT_SKILLS: readonly string[] = [
   "Leadership",
-  "Cross-Functional Collaboration",
+  "Cross Functional Collaboration",
   "Project Management",
   "Administrative & SOP Structuring",
   "Problem Solving",
@@ -15,7 +29,7 @@ export const ABOUT_MORPH_TOPICS: readonly DriftTopicCard[] = [
     id: "frontend",
     title: "Frontend Engineering",
     shortSummary:
-      "Architecting accessible, high-performance user interfaces with type-safe component systems, predictable state management, and fluid motion choreography.",
+      "Architecting accessible, high performance user interfaces with type safe component systems, predictable state management, and fluid motion choreography.",
     stack: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Vite", "Framer Motion"],
     icon: "frontend",
     palette: { light: ["#ffffff", "#fbcfe8", "#f472b6"], dark: ["#09090b", "#2a0a1b", "#831843"] },
@@ -24,16 +38,16 @@ export const ABOUT_MORPH_TOPICS: readonly DriftTopicCard[] = [
     id: "backend",
     title: "Backend Engineering",
     shortSummary:
-      "Designing resilient server-side services with clean middleware pipelines, strict input validation, structured error handling, and role-based access control.",
+      "Designing resilient server side services with clean middleware pipelines, strict input validation, structured error handling, and role based access control.",
     stack: ["Node.js", "Express.js", "FastAPI"],
     icon: "backend",
     palette: { light: ["#fce7f3", "#ffffff", "#f9a8d4"], dark: ["#09090b", "#4a0f2e", "#14060e"] },
   },
   {
-    id: "rest-api",
+    id: "restapi",
     title: "API Design & Integration",
     shortSummary:
-      "Building stateless RESTful APIs with consistent resource contracts, JWT authentication flows, and seamless client–server data synchronization.",
+      "Building stateless RESTful APIs with consistent resource contracts, JWT authentication flows, and seamless client server data synchronization.",
     stack: ["REST API", "JWT", "Postman / JSON"],
     icon: "api",
     palette: { light: ["#ffffff", "#f9a8d4", "#f472b6"], dark: ["#14060e", "#2a0a1b", "#831843"] },
@@ -42,7 +56,7 @@ export const ABOUT_MORPH_TOPICS: readonly DriftTopicCard[] = [
     id: "database",
     title: "Data & Persistence",
     shortSummary:
-      "Modeling normalized relational schemas and NoSQL collections with indexed querying, transactional integrity, and type-safe ORM workflows.",
+      "Modeling normalized relational schemas and NoSQL collections with indexed querying, transactional integrity, and type safe ORM workflows.",
     stack: ["PostgreSQL", "Prisma ORM", "MySQL", "Supabase", "MongoDB"],
     icon: "database",
     palette: { light: ["#fce7f3", "#fbcfe8", "#f472b6"], dark: ["#09090b", "#14060e", "#4a0f2e"] },
