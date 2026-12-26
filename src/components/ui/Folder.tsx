@@ -1,8 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
+import { useEffect, useRef, useState, type MouseEvent, type ReactNode, type RefObject } from "react";
 import { motion, useReducedMotion } from "framer-motion";
+import { FOLDER_CLOSED_OFFSETS, FOLDER_COMPACT_SPREAD_OFFSETS, FOLDER_SPREAD_OFFSETS } from "@/constants/ui";
+import { useIsTouchOrCompact } from "@/hooks/useIsTouchOrCompact";
 import { cn } from "@/lib/utils";
 import "@/components/ui/Folder.css";
 
@@ -14,6 +16,7 @@ export interface FolderItem {
   href: string;
   download?: boolean;
   external?: boolean;
+  onSelect?: (event: MouseEvent<HTMLAnchorElement>) => void;
 }
 
 export interface FolderProps {
@@ -40,24 +43,14 @@ export interface FolderProps {
   className?: string;
 }
 
-const SPREAD_OFFSETS = [
-  { x: -118, y: -116, rotate: -11 },
-  { x: 0, y: -134, rotate: 0 },
-  { x: 118, y: -116, rotate: 11 },
-] as const;
-
-const CLOSED_OFFSETS = [
-  { x: -4, y: 8, rotate: -3 },
-  { x: 0, y: 6, rotate: 0 },
-  { x: 4, y: 8, rotate: 3 },
-] as const;
-
 export const Folder = ({ items, label = "Links", width = 175, height = 130, defaultOpen = false, mode = "flap", variant = "solid", frost = 0.25, layout = "spread", openOn = "hover", size = 1, color = "#ec4899", paperColor = "#ffffff", peek = true, intro = true, draggable = true, zoomOnClick = true, dropTargetRef, isDropHover = false, justReceivedDrop = false, className }: FolderProps) => {
   const prefersReducedMotion = useReducedMotion();
+  const { isCompact, isCoarsePointer } = useIsTouchOrCompact(640);
   const [isOpen, setIsOpen] = useState(defaultOpen);
   const [isHovered, setIsHovered] = useState(false);
   const [activeId, setActiveId] = useState<string | null>(null);
   const closeTimerRef = useRef<number | null>(null);
+  const isDraggingRef = useRef(false);
 
   const cancelCloseTimer = () => {
     if (closeTimerRef.current !== null) {
@@ -142,8 +135,9 @@ export const Folder = ({ items, label = "Links", width = 175, height = 130, defa
           <span style={{ backgroundColor: backColor }} className="rb-folder-tab" aria-hidden="true" />
 
           {items.slice(0, 3).map((folderItem, idx) => {
-            const spread = layout === "spread" ? SPREAD_OFFSETS[idx] : CLOSED_OFFSETS[idx];
-            const rest = CLOSED_OFFSETS[idx];
+            const spreadPalette = isCompact ? FOLDER_COMPACT_SPREAD_OFFSETS : FOLDER_SPREAD_OFFSETS;
+            const spread = layout === "spread" ? spreadPalette[idx] : FOLDER_CLOSED_OFFSETS[idx];
+            const rest = FOLDER_CLOSED_OFFSETS[idx];
             const peekY = peek && isHovered && !isOpen ? -8 : rest.y;
             const isZoomed = zoomOnClick && activeId === folderItem.id;
 
@@ -156,8 +150,20 @@ export const Folder = ({ items, label = "Links", width = 175, height = 130, defa
                 rel={folderItem.external ? "noopener noreferrer" : undefined}
                 aria-label={folderItem.label}
                 onPointerEnter={cancelCloseTimer}
+                onDragStart={() => {
+                  isDraggingRef.current = true;
+                }}
+                onDragEnd={() => {
+                  window.setTimeout(() => {
+                    isDraggingRef.current = false;
+                  }, 80);
+                }}
                 onClick={(event) => {
                   event.stopPropagation();
+                  if (isDraggingRef.current) {
+                    event.preventDefault();
+                    return;
+                  }
                   if (!isOpen) {
                     event.preventDefault();
                     setIsOpen(true);
@@ -167,8 +173,11 @@ export const Folder = ({ items, label = "Links", width = 175, height = 130, defa
                     setActiveId(folderItem.id);
                     window.setTimeout(() => setActiveId(null), 320);
                   }
+                  if (folderItem.onSelect) {
+                    folderItem.onSelect(event);
+                  }
                 }}
-                drag={draggable && isOpen}
+                drag={draggable && isOpen && !isCoarsePointer}
                 dragSnapToOrigin
                 dragElastic={0.22}
                 animate={

@@ -187,9 +187,9 @@ export const ABOUT_EXPERIENCE_CATEGORIES: readonly { id: ExperienceCategory; lab
 ];
 
 export const ABOUT_LINKS: AboutActionLinks = {
-  cvPath: "/cv-afaizyr.pdf",
+  cvPath: "/CV%20FAIZ.pdf",
   githubUrl: "https://github.com/FaizZzhue",
-  linkedinUrl: "https://linkedin.com/in/afaizyr",
+  linkedinUrl: "https://www.linkedin.com/in/afaizyr/",
 };
 
 export const ABOUT_PREVIEW_IMAGES: Record<AboutFolderLinkId, string | null> = {

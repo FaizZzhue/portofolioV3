@@ -37,7 +37,7 @@ export const AboutSection = () => {
     <section
       id="about"
       aria-label="About Achmad Faiz Yudha Ramadhan"
-      className="relative z-20 flex min-h-screen w-full snap-start scroll-mt-0 flex-col justify-start overflow-x-clip border-t border-border bg-surface pt-20 pb-24 sm:pb-28 lg:justify-center lg:pt-20 lg:pb-14"
+      className="relative z-20 flex min-h-screen min-h-[100dvh] w-full snap-start scroll-mt-0 flex-col justify-start overflow-x-clip border-t border-border bg-surface pt-20 pb-24 sm:pb-28 lg:justify-center lg:pt-20 lg:pb-14"
     >
       <div className="relative z-10 mx-auto flex w-full max-w-[1440px] items-center px-5 sm:px-16 lg:px-20">
         <div className="grid w-full grid-cols-1 items-center gap-8 sm:gap-10 lg:grid-cols-[1fr_1.55fr_1fr] lg:gap-10">
