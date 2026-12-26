@@ -29,10 +29,7 @@ export function useNavbarState() {
         ? heroEl.getBoundingClientRect().bottom <= window.innerHeight * HERO_EXIT_RATIO
         : window.scrollY >= window.innerHeight * (1 - HERO_EXIT_RATIO);
 
-      setShowNavbar((prev) => {
-        if (prev && !pastHero) setIsOpen(false);
-        return pastHero;
-      });
+      setShowNavbar(pastHero);
     };
 
     const handleScroll = () => {

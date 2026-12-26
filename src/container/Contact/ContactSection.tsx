@@ -1,5 +1,6 @@
 import { ArrowUpRight, Mail } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
+import { SectionSocialLinks } from "@/components/ui/SectionSocialLinks";
 import { SectionWatermark } from "@/components/ui/SectionWatermark";
 import { PROFILE } from "@/constants/profile";
 import { cn } from "@/lib/utils";
@@ -9,7 +10,7 @@ export function ContactSection() {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="relative overflow-hidden border-t border-border bg-background py-20 md:py-24"
+      className="relative overflow-hidden border-t border-border bg-transparent pt-20 pb-28 md:py-24"
     >
       <div className="relative z-10 mx-auto max-w-6xl px-6">
         <div className="rounded-3xl border border-primary/20 bg-surface p-8 sm:p-12">
@@ -64,6 +65,7 @@ export function ContactSection() {
         </div>
       </div>
 
+      <SectionSocialLinks />
       <SectionWatermark />
     </section>
   );
