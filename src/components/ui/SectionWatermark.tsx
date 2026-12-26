@@ -10,7 +10,7 @@ export const SectionWatermark = ({ className }: SectionWatermarkProps) => (
   <div
     aria-hidden="true"
     className={cn(
-      "pointer-events-none absolute bottom-20 left-6 z-[1] flex select-none items-center gap-2.5 opacity-50 dark:opacity-55",
+      "pointer-events-none relative z-10 mt-10 flex select-none items-center gap-2.5 self-start px-6 opacity-50 lg:absolute lg:bottom-20 lg:left-6 lg:z-[1] lg:mt-0 lg:px-0 dark:opacity-55",
       className,
     )}
   >

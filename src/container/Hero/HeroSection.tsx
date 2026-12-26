@@ -22,7 +22,7 @@ export const HeroSection = ({ revealed }: HeroSectionProps) => {
       id="hero"
       ref={heroRef}
       aria-labelledby="hero-heading"
-      className="relative z-30 flex min-h-[100svh] w-full snap-start items-end justify-center overflow-x-clip overflow-y-visible bg-background pt-12"
+      className="relative z-30 flex min-h-[100svh] w-full snap-start items-end justify-center overflow-hidden bg-background pt-12 lg:overflow-x-clip lg:overflow-y-visible"
     >
       <motion.div
         initial={reducedMotion ? { scale: 1, opacity: 1 } : { scale: 1.14, opacity: 0.15 }}

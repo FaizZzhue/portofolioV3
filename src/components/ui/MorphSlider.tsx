@@ -343,18 +343,18 @@ export const MorphSlider = ({
             type="button"
             onClick={() => goTo(activeIndex - 1)}
             aria-label="Previous topic slide"
-            className="absolute top-1/2 left-4 z-20 inline-flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-primary/40 bg-white/90 text-primary-dark shadow-md backdrop-blur-md transition-all hover:scale-105 hover:border-primary hover:bg-primary-dark hover:text-white dark:border-primary/45 dark:bg-zinc-900/85 dark:text-primary dark:hover:bg-primary dark:hover:text-white"
+            className="absolute top-[38%] left-2 z-20 inline-flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-primary/40 bg-white/90 text-primary-dark shadow-md backdrop-blur-md transition-all hover:scale-105 hover:border-primary hover:bg-primary-dark hover:text-white sm:left-4 sm:h-11 sm:w-11 lg:top-1/2 dark:border-primary/45 dark:bg-zinc-900/85 dark:text-primary dark:hover:bg-primary dark:hover:text-white"
           >
-            <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+            <ChevronLeft className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
           </button>
 
           <button
             type="button"
             onClick={() => goTo(activeIndex + 1)}
             aria-label="Next topic slide"
-            className="absolute top-1/2 right-4 z-20 inline-flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-primary/40 bg-white/90 text-primary-dark shadow-md backdrop-blur-md transition-all hover:scale-105 hover:border-primary hover:bg-primary-dark hover:text-white dark:border-primary/45 dark:bg-zinc-900/85 dark:text-primary dark:hover:bg-primary dark:hover:text-white"
+            className="absolute top-[38%] right-2 z-20 inline-flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-primary/40 bg-white/90 text-primary-dark shadow-md backdrop-blur-md transition-all hover:scale-105 hover:border-primary hover:bg-primary-dark hover:text-white sm:right-4 sm:h-11 sm:w-11 lg:top-1/2 dark:border-primary/45 dark:bg-zinc-900/85 dark:text-primary dark:hover:bg-primary dark:hover:text-white"
           >
-            <ChevronRight className="h-5 w-5" aria-hidden="true" />
+            <ChevronRight className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
           </button>
         </>
       )}

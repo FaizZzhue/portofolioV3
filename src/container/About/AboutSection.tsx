@@ -41,12 +41,12 @@ export const AboutSection = () => {
     <section
       id="about"
       aria-label="About Achmad Faiz Yudha Ramadhan"
-      className="relative z-20 flex min-h-screen w-full snap-start scroll-mt-0 flex-col justify-center overflow-x-clip border-t border-border bg-surface pt-16 pb-12 md:pt-20 md:pb-14"
+      className="relative z-20 flex min-h-screen w-full snap-start scroll-mt-0 flex-col justify-start overflow-x-clip border-t border-border bg-surface pt-24 pb-24 sm:pb-28 lg:justify-center lg:pt-20 lg:pb-14"
     >
       {/* Wide 3-column workspace over full-section MorphSlider animation */}
-      <div className="relative z-10 mx-auto flex w-full max-w-[1440px] items-center px-14 sm:px-16 lg:px-20">
-        <div className="grid w-full grid-cols-1 items-center gap-10 lg:grid-cols-[1fr_1.55fr_1fr] lg:gap-10">
-          {/* Left Column: Borderless Editorial Typography (Title & Professional Summary) */}
+      <div className="relative z-10 mx-auto flex w-full max-w-[1440px] items-center px-10 sm:px-16 lg:px-20">
+        <div className="grid w-full grid-cols-1 items-center gap-8 sm:gap-10 lg:grid-cols-[1fr_1.55fr_1fr] lg:gap-10">
+          {/* Left Column (Desktop) / 2nd Row (Mobile): Borderless Editorial Typography */}
           <div className="order-2 w-full lg:order-1">
             <AnimatePresence mode="wait">
               <motion.div
@@ -55,22 +55,33 @@ export const AboutSection = () => {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -14 }}
                 transition={{ duration: 0.4, ease: SMOOTH_EASE }}
-                className="space-y-4 text-center lg:text-left"
+                className="space-y-3 text-center lg:space-y-4 lg:text-left"
               >
-                <h3 className="text-4xl font-bold leading-tight tracking-tight text-text xl:text-5xl">
+                <h3 className="text-2xl font-bold leading-tight tracking-tight text-text sm:text-3xl lg:text-4xl xl:text-5xl">
                   {activeTopic.title}
                 </h3>
-                <p className="mx-auto max-w-[36ch] text-lg leading-relaxed font-medium text-text/90 lg:mx-0 xl:text-xl dark:text-zinc-100">
+                <p className="mx-auto max-w-[36ch] text-sm leading-relaxed font-medium text-text/90 sm:text-base lg:mx-0 lg:text-lg xl:text-xl dark:text-zinc-100">
                   {activeTopic.shortSummary}
                 </p>
               </motion.div>
             </AnimatePresence>
           </div>
 
-          {/* Center Column: Tight vertical stack (Landed Name Bay -> Shuffle -> Equal Folders) */}
-          <div className="order-1 flex w-full flex-col items-center justify-center gap-7 overflow-visible py-4 text-center sm:gap-9 lg:order-2">
-            {/* Top landing bay for Hero's animated display name (static fallback on reduced motion) */}
-            <div className="flex min-h-[5.5rem] w-full items-center justify-center sm:min-h-[6.5rem]">
+          {/* Center Column (Desktop) / 1st Row (Mobile): Normal-flow Name + Shuffle (+ Desktop Folders) */}
+          <div className="order-1 flex w-full flex-col items-center justify-center gap-4 overflow-visible text-center lg:order-2 lg:gap-9 lg:py-4">
+            {/* Mobile-only normal-flow heading (never overlaps <Shuffle />) */}
+            <motion.p
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.4 }}
+              transition={{ duration: 0.4, ease: SMOOTH_EASE }}
+              className="text-3xl font-extrabold uppercase leading-tight tracking-tight text-text sm:text-4xl lg:hidden"
+            >
+              {PROFILE.fullName}
+            </motion.p>
+
+            {/* Desktop landing bay for Hero's animated display name (untouched on lg+) */}
+            <div className="hidden w-full items-center justify-center lg:flex lg:min-h-[6.5rem]">
               {prefersReducedMotion && (
                 <p className="text-4xl font-extrabold uppercase leading-tight tracking-tight text-text sm:text-5xl xl:text-[3.5rem]">
                   {PROFILE.fullName}
@@ -79,7 +90,7 @@ export const AboutSection = () => {
             </div>
 
             {/* Middle Row: <Shuffle /> */}
-            <div className="flex min-h-[4rem] w-full items-center justify-center px-2">
+            <div className="flex min-h-[3rem] w-full items-center justify-center px-1 sm:min-h-[3.5rem] lg:min-h-[4rem] lg:px-2">
               <Shuffle
                 key={`${activeLine}-${isDark ? "dark" : "light"}`}
                 tag="h2"
@@ -92,20 +103,34 @@ export const AboutSection = () => {
                 stagger={0.03}
                 shuffleTimes={1}
                 rootMargin="0px"
-                className="max-w-full text-2xl leading-snug sm:text-3xl xl:text-4xl"
+                className="max-w-full text-lg leading-snug sm:text-2xl lg:text-3xl xl:text-4xl"
               />
             </div>
 
-            {/* Bottom Row: Equal-sized Soft Skills & Links folders side-by-side */}
-            <div className="mt-12 flex flex-wrap items-end justify-center gap-8 overflow-visible sm:mt-16 lg:mt-20">
+            {/* Desktop Bottom Row: Equal-sized Soft Skills & Links folders (untouched on lg+) */}
+            <div className="hidden overflow-visible lg:mt-20 lg:flex lg:flex-wrap lg:items-end lg:justify-center lg:gap-8">
               <AboutSoftSkills />
               <AboutActions />
             </div>
           </div>
 
-          {/* Right Column: Large Material Tech Stack Grid */}
-          <div className="order-3 w-full">
+          {/* Right Column (Desktop) / 3rd Row (Mobile): Material Tech Stack Grid */}
+          <div className="order-3 w-full lg:order-3">
             <AboutSlideSkills slideId={activeTopic.id} stack={activeTopic.stack} />
+          </div>
+
+          {/* Mobile-only 4th Row: Folders placed cleanly side-by-side AFTER icons */}
+          <div className="order-4 flex w-full flex-nowrap items-end justify-center gap-4 overflow-visible pt-4 sm:gap-8 lg:hidden">
+            <div className="flex h-[108px] w-[140px] items-end justify-center sm:h-[130px] sm:w-[175px]">
+              <div className="origin-bottom scale-[0.8] sm:scale-100">
+                <AboutSoftSkills />
+              </div>
+            </div>
+            <div className="flex h-[108px] w-[140px] items-end justify-center sm:h-[130px] sm:w-[175px]">
+              <div className="origin-bottom scale-[0.8] sm:scale-100">
+                <AboutActions />
+              </div>
+            </div>
           </div>
         </div>
       </div>
