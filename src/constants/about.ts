@@ -1,10 +1,32 @@
-import type { AboutActionLinks, AboutExperience, ExperienceCategory } from "@/types/portfolio";
+import type { AboutActionLinks, AboutExperience, AboutFolderLinkId, AboutFolderLinkItem, ExperienceCategory } from "@/types/portfolio";
 
 export const ABOUT_WORK_EXPERIENCES: readonly AboutExperience[] = [
   {
-    id: "optik-raihan",
+    id: "pt-pusri",
     index: "01",
-    tabLabel: "01 · Optik Raihan",
+    tabLabel: "01 · PT Pusri",
+    organization: "PT Pupuk Sriwidjaja (Pusri)",
+    duration: "Jan 04, 2027 – Mar 31, 2027 · Upcoming (Internship)",
+    location: "Palembang, South Sumatra, Indonesia",
+    summary: "Upcoming Software Engineering Internship focusing on enterprise web application development and internal digital transformation.",
+    roles: [
+      {
+        title: "Software Engineering Intern (Upcoming)",
+        period: "Jan 04, 2027 – Mar 31, 2027",
+        highlights: [
+          "Scheduled industrial internship at PT Pupuk Sriwidjaja Palembang (Pupuk Indonesia Group).",
+          "Focus areas include full-stack web engineering, structured system integration, and production software delivery.",
+        ],
+      },
+    ],
+    tags: ["Upcoming", "Software Engineering", "Full-Stack", "Internship"],
+    tone: "roseDark",
+    images: [],
+  },
+  {
+    id: "optik-raihan",
+    index: "02",
+    tabLabel: "02 · Optik Raihan",
     organization: "Optik Raihan",
     duration: "Sep 2026 – Nov 2026 · 3 mos (Internship · Hybrid)",
     location: "South Sumatra, Indonesia",
@@ -170,9 +192,32 @@ export const ABOUT_LINKS: AboutActionLinks = {
   linkedinUrl: "https://linkedin.com/in/afaizyr",
 };
 
-// Optional screenshot overrides in public/images/ (e.g. "/images/preview-cv.png")
-export const ABOUT_PREVIEW_IMAGES: Record<"cv" | "github" | "linkedin", string | null> = {
+export const ABOUT_PREVIEW_IMAGES: Record<AboutFolderLinkId, string | null> = {
   cv: null,
   github: null,
   linkedin: null,
 };
+
+export const ABOUT_FOLDER_LINK_ITEMS: readonly AboutFolderLinkItem[] = [
+  {
+    id: "cv",
+    label: "CV",
+    image: ABOUT_PREVIEW_IMAGES.cv ?? undefined,
+    href: ABOUT_LINKS.cvPath,
+    download: true,
+  },
+  {
+    id: "github",
+    label: "GitHub",
+    image: ABOUT_PREVIEW_IMAGES.github ?? undefined,
+    href: ABOUT_LINKS.githubUrl,
+    external: true,
+  },
+  {
+    id: "linkedin",
+    label: "LinkedIn",
+    image: ABOUT_PREVIEW_IMAGES.linkedin ?? undefined,
+    href: ABOUT_LINKS.linkedinUrl,
+    external: true,
+  },
+];

@@ -1,12 +1,15 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ABOUT_EXPERIENCE_CATEGORIES } from "@/constants/about";
+import { EXPERIENCE_TONE_STYLES } from "@/constants/experience";
 import { SMOOTH_EASE } from "@/constants/motion";
-import { EXPERIENCE_TONE_STYLES, ExperienceFolderCard } from "@/container/Experience/ExperienceFolderCard";
+import { ExperienceFolderCard } from "@/container/Experience/ExperienceFolderCard";
 import { cn } from "@/lib/utils";
 import type { ExperienceCategory } from "@/types/portfolio";
+
+const TAB_SPRING = { type: "spring", stiffness: 360, damping: 26 } as const;
 
 const getTabClipPath = (idx: number, total: number) => {
   if (idx === 0) return "polygon(0 0, calc(100% - 12px) 0, 100% 100%, 0 100%)";
@@ -15,6 +18,7 @@ const getTabClipPath = (idx: number, total: number) => {
 };
 
 export const ExperienceArchive = () => {
+  const prefersReducedMotion = useReducedMotion();
   const [category, setCategory] = useState<ExperienceCategory>("work");
   const [activeIndex, setActiveIndex] = useState<number | null>(0);
 
@@ -31,7 +35,6 @@ export const ExperienceArchive = () => {
 
   return (
     <div className="flex w-full flex-col">
-      {/* Mobile/tablet horizontal toggle above tabs */}
       <div className="mb-3 inline-flex self-center items-center gap-1 rounded-full border border-border bg-card p-1 shadow-xs lg:hidden">
         {ABOUT_EXPERIENCE_CATEGORIES.map((group) => {
           const isSelected = group.id === category;
@@ -47,7 +50,7 @@ export const ExperienceArchive = () => {
             >
               {isSelected && (
                 <motion.span
-                  layoutId="experience-category-mobile-pill"
+                  layoutId="exp-category-mobile-pill"
                   transition={{ type: "spring", stiffness: 320, damping: 28 }}
                   className="absolute inset-0 rounded-full bg-primary-dark shadow-xs"
                 />
@@ -60,12 +63,11 @@ export const ExperienceArchive = () => {
         })}
       </div>
 
-      {/* Full-width folder tab strip */}
       <div
         role="tablist"
         aria-label={`${currentGroup.label} tabs`}
         className={cn(
-          "flex w-full items-end gap-1 overflow-x-auto pt-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+          "flex w-full items-end gap-1 overflow-x-auto pt-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
           isMultiTab ? "md:gap-1" : "justify-start",
         )}
       >
@@ -80,12 +82,12 @@ export const ExperienceArchive = () => {
               role="tab"
               aria-selected={isActive}
               onClick={() => setActiveIndex(isActive ? null : idx)}
-              animate={{ y: isActive ? 0 : 4 }}
-              whileHover={{ y: isActive ? 0 : 1 }}
-              transition={{ duration: 0.22, ease: SMOOTH_EASE }}
+              animate={prefersReducedMotion ? undefined : { y: isActive ? -4 : 4 }}
+              whileHover={prefersReducedMotion ? undefined : { y: isActive ? -4 : -2 }}
+              transition={TAB_SPRING}
               style={{ clipPath: getTabClipPath(idx, items.length) }}
               className={cn(
-                "relative flex cursor-pointer items-center justify-center pt-2.5 pb-2 font-mono text-[10px] font-bold uppercase tracking-[0.1em] transition-opacity focus-visible:outline-none sm:text-[11px]",
+                "relative flex cursor-pointer items-center justify-center pt-2.5 pb-2.5 font-mono text-[10px] font-bold uppercase tracking-[0.1em] transition-opacity focus-visible:outline-none sm:text-[11px]",
                 isMultiTab ? "shrink-0 px-4 md:min-w-0 md:flex-1 md:px-2.5" : "shrink-0 px-6",
                 tone.surface,
                 isActive ? "z-30 opacity-100" : "z-10 opacity-75 hover:opacity-95",
@@ -100,8 +102,7 @@ export const ExperienceArchive = () => {
         })}
       </div>
 
-      {/* Panel wrapper with full-height vertical rail docked outside the left edge on desktop */}
-      <div className="relative w-full">
+      <div className="relative w-full min-h-[380px] [perspective:1200px] sm:min-h-[420px]">
         <div className="hidden lg:absolute lg:top-0 lg:bottom-0 lg:-left-14 lg:flex lg:w-11 lg:flex-col lg:items-stretch lg:gap-1.5 lg:rounded-2xl lg:border lg:border-border lg:bg-card lg:p-1.5 lg:shadow-xs">
           {ABOUT_EXPERIENCE_CATEGORIES.map((group) => {
             const isSelected = group.id === category;
@@ -117,7 +118,7 @@ export const ExperienceArchive = () => {
               >
                 {isSelected && (
                   <motion.span
-                    layoutId="experience-category-desktop-rail"
+                    layoutId="exp-category-pill"
                     transition={{ type: "spring", stiffness: 320, damping: 28 }}
                     className="absolute inset-0 rounded-xl bg-primary-dark shadow-xs"
                   />
@@ -141,10 +142,10 @@ export const ExperienceArchive = () => {
           ) : (
             <motion.div
               key="closed-folder-bar"
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: "auto" }}
-              exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.25, ease: SMOOTH_EASE }}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.24, ease: SMOOTH_EASE }}
               className="w-full rounded-b-2xl border border-border bg-card/90 px-6 py-5 text-center text-xs font-medium text-text-muted"
             >
               Select a tab above to view {currentGroup.label.toLowerCase()} details.
