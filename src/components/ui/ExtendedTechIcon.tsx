@@ -137,6 +137,88 @@ const EXTRA_LOGO_MAP: Record<string, () => ReactNode> = {
       <path d="M44 13l8 4v30l-8 4-20-16-8 6-4-3 10-6-10-6 4-3 8 6 20-16zm0 11L32 32l12 8V24z" fill="#FFFFFF" />
     </svg>
   ),
+  "Three.js": () => (
+    <svg viewBox="0 0 64 64" className="h-full w-full" aria-hidden="true">
+      <circle cx="32" cy="32" r="30" fill="#111111" />
+      <path d="M16 46L30 14l20 26-34 6zm12-10l6-12 8 10-14 2z" fill="none" stroke="#FFFFFF" strokeWidth="3.2" strokeLinejoin="round" />
+    </svg>
+  ),
+  Recharts: () => (
+    <svg viewBox="0 0 64 64" className="h-full w-full" aria-hidden="true">
+      <rect width="64" height="64" rx="16" fill="#22B5BF" />
+      <path d="M16 46V30m10 16V20m10 26V26m10 20V16" stroke="#FFFFFF" strokeWidth="5.5" strokeLinecap="round" />
+    </svg>
+  ),
+  Sass: () => (
+    <svg viewBox="0 0 64 64" className="h-full w-full" aria-hidden="true">
+      <circle cx="32" cy="32" r="30" fill="#CC6699" />
+      <text x="32" y="38" textAnchor="middle" fill="#FFFFFF" fontSize="18" fontWeight="800" fontStyle="italic" fontFamily="serif">
+        Sass
+      </text>
+    </svg>
+  ),
+  HTML: () => (
+    <svg viewBox="0 0 64 64" className="h-full w-full" aria-hidden="true">
+      <path d="M11 8h42l-4 42-17 6-17-6L11 8z" fill="#E34F26" />
+      <path d="M32 13v39l13-4 3-35H32z" fill="#EF652A" />
+      <path d="M21 20h22l-.6 6H27l.5 5h14.4l-1.3 14-8.6 2.6-8.6-2.6-.6-6.5h5.8l.3 3.2 3.1.9 3.1-.9.4-4.7H22.2L21 20z" fill="#FFFFFF" />
+    </svg>
+  ),
+  CSS: () => (
+    <svg viewBox="0 0 64 64" className="h-full w-full" aria-hidden="true">
+      <path d="M11 8h42l-4 42-17 6-17-6L11 8z" fill="#1572B6" />
+      <path d="M32 13v39l13-4 3-35H32z" fill="#33A9DC" />
+      <path d="M21 20h22l-1.6 17-9.4 3-9.4-3-.5-5.5h5.8l.3 2.5 3.8 1.2 3.8-1.2.4-4.5H23l-.5-5.2h14.3l.4-3.8H21z" fill="#FFFFFF" />
+    </svg>
+  ),
+  Figma: () => (
+    <svg viewBox="0 0 64 64" className="h-full w-full" aria-hidden="true">
+      <rect x="18" y="8" width="14" height="16" rx="7" fill="#F24E1E" />
+      <rect x="32" y="8" width="14" height="16" rx="7" fill="#FF7262" />
+      <rect x="18" y="24" width="14" height="16" rx="7" fill="#A259FF" />
+      <circle cx="39" cy="32" r="8" fill="#1ABCFE" />
+      <path d="M18 48a8 8 0 0 1 8-8h6v8a8 8 0 0 1-14 0z" fill="#0ACF83" />
+    </svg>
+  ),
+  Java: () => (
+    <svg viewBox="0 0 64 64" className="h-full w-full" aria-hidden="true">
+      <circle cx="32" cy="32" r="30" fill="#1E293B" />
+      <path d="M22 33h18v7a9 9 0 0 1-18 0v-7zm18 2h4a4 4 0 0 1 0 8h-4" stroke="#F89820" strokeWidth="3.2" fill="none" strokeLinecap="round" />
+      <path d="M28 27c-2-3 2-5 0-9m7 9c-2-3 2-5 0-9" stroke="#5382A1" strokeWidth="2.8" fill="none" strokeLinecap="round" />
+    </svg>
+  ),
+  Python: () => (
+    <svg viewBox="0 0 64 64" className="h-full w-full" aria-hidden="true">
+      <path d="M31.8 10c-8.8 0-8.3 3.8-8.3 3.8v4h8.5v1.3H20.1S14 18.4 14 27.6c0 9.1 5.3 8.8 5.3 8.8h3.2v-4.3s-.2-5.3 5.2-5.3h9s5 .1 5-4.9v-8.2S42.5 10 31.8 10zm-4.7 3.1a1.7 1.7 0 1 1 0 3.4 1.7 1.7 0 0 1 0-3.4z" fill="#3776AB" />
+      <path d="M32.2 54c8.8 0 8.3-3.8 8.3-3.8v-4H32v-1.3h11.9s6.1.7 6.1-8.5c0-9.1-5.3-8.8-5.3-8.8h-3.2v4.3s.2 5.3-5.2 5.3h-9s-5-.1-5 4.9v8.2S21.5 54 32.2 54zm4.7-3.1a1.7 1.7 0 1 1 0-3.4 1.7 1.7 0 0 1 0 3.4z" fill="#FFD43B" />
+    </svg>
+  ),
+  Dart: () => (
+    <svg viewBox="0 0 64 64" className="h-full w-full" aria-hidden="true">
+      <path d="M18 18l24-8 12 12v24l-14 8H20L10 42V22l8-4z" fill="#0175C2" />
+      <path d="M18 18h20l16 16v12H24L18 18z" fill="#13B9FD" />
+      <path d="M18 18l6 28-14-4V22l8-4z" fill="#02569B" />
+    </svg>
+  ),
+  Flutter: () => (
+    <svg viewBox="0 0 64 64" className="h-full w-full" aria-hidden="true">
+      <path d="M35 8L12 31l7 7L49 8H35z" fill="#54C5F8" />
+      <path d="M35 30L22 43l7 7 20-20H35z" fill="#29B6F6" />
+      <path d="M29 50l6 6h14L36 43l-7 7z" fill="#01579B" />
+    </svg>
+  ),
+  Kotlin: () => (
+    <svg viewBox="0 0 64 64" className="h-full w-full" aria-hidden="true">
+      <defs>
+        <linearGradient id="kotlin-grad" x1="0%" y1="100%" x2="100%" y2="0%">
+          <stop offset="0%" stopColor="#7F52FF" />
+          <stop offset="50%" stopColor="#C711E1" />
+          <stop offset="100%" stopColor="#E44857" />
+        </linearGradient>
+      </defs>
+      <path d="M10 10h44L32 32l22 22H10V10z" fill="url(#kotlin-grad)" />
+    </svg>
+  ),
 };
 
 interface ExtendedTechIconProps {

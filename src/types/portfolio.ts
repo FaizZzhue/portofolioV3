@@ -1,8 +1,18 @@
 export type NavSectionId = "about" | "experience" | "projects" | "contact";
 
+export type RadialNavId = "hero" | NavSectionId;
+
 export interface NavItem {
   id: NavSectionId;
   label: string;
+}
+
+export interface RadialNavItem {
+  readonly id: RadialNavId;
+  readonly label: string;
+  readonly angleDeg: number;
+  readonly lightClass: string;
+  readonly darkClass: string;
 }
 
 export interface SocialLink {
@@ -11,25 +21,67 @@ export interface SocialLink {
   handle: string;
 }
 
-export interface SkillGroup {
-  category: string;
-  summary: string;
-  items: string[];
+export type SocialIconId = "linkedin" | "instagram" | "github" | "email" | "whatsapp";
+
+export interface WatermarkSocialLink {
+  readonly id: SocialIconId;
+  readonly label: string;
+  readonly href: string;
+  readonly external: boolean;
+}
+
+export interface ProjectShowcaseSlide {
+  readonly title: string;
+  readonly subtitle: string;
+  readonly background: string;
+  readonly color: string;
+  readonly accent: string;
+  readonly image?: string;
+}
+
+export interface ProjectCanvasPosition {
+  readonly xPct: number;
+  readonly yPct: number;
+  readonly rotate: number;
 }
 
 export interface ProjectItem {
-  id: string;
-  title: string;
-  category: string;
-  year: string;
-  summary: string;
-  stack: string[];
-  repoUrl?: string;
-  liveUrl?: string;
+  readonly id: string;
+  readonly title: string;
+  readonly tagline: string;
+  readonly category: string;
+  readonly year: string;
+  readonly summary: string;
+  readonly highlights: readonly string[];
+  readonly stack: readonly string[];
+  readonly thumbnail?: string;
+  readonly fallbackGradient: string;
+  readonly repoUrl?: string;
+  readonly liveUrl?: string;
+  readonly canvasPos: ProjectCanvasPosition;
+  readonly slides: readonly ProjectShowcaseSlide[];
+}
+
+export interface ProjectFloatingTech {
+  readonly name: string;
+  readonly xPct: number;
+  readonly yPct: number;
+  readonly floatDelay: number;
 }
 
 export type ExperienceCardTone = "darkPink" | "dark" | "softPink" | "white" | "roseDark";
 export type ExperienceCategory = "work" | "organizations";
+
+export interface ExperienceToneStyle {
+  readonly surface: string;
+  readonly title: string;
+  readonly body: string;
+  readonly meta: string;
+  readonly dot: string;
+  readonly tagBg: string;
+  readonly previewBg: string;
+  readonly border: string;
+}
 
 export interface ExperienceRole {
   readonly title: string;
@@ -55,6 +107,17 @@ export interface AboutExperience {
   readonly links?: readonly ExperienceLink[];
   readonly tone: ExperienceCardTone;
   readonly images: readonly string[];
+}
+
+export type AboutFolderLinkId = "cv" | "github" | "linkedin";
+
+export interface AboutFolderLinkItem {
+  readonly id: AboutFolderLinkId;
+  readonly label: string;
+  readonly image?: string;
+  readonly href: string;
+  readonly download?: boolean;
+  readonly external?: boolean;
 }
 
 export interface AboutActionLinks {
